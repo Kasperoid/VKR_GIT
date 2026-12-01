@@ -1,3 +1,4 @@
+import copy
 import glob
 import os
 import re
@@ -16,9 +17,14 @@ TABLE_DASH = "–"  # среднее тире (замените на "-", есл
 
 # Ширины столбцов в % (сумма = 100) для таблиц, которые Pandoc сжимает слишком узко
 CUSTOM_TABLE_WIDTHS = {
-    "3.1": [18, 20, 38, 24],
+    "3.1": [20, 18, 38, 24],
     "3.2": [22, 20, 36, 22],
 }
+
+# Номера таблиц и индексы строк (1 = первая строка данных после шапки),
+# перед которыми нужно разорвать таблицу при сборке Quarto и вставить «Продолжение таблицы X.Y».
+# Пример: {"1.1": [4], "3.2": [11]}
+TABLE_SPLIT_ROWS = {"1.1": [3], "1.2": [3], "3.1": [2, 4, 5], "3.2": [2, 11, 19]}
 
 MATH_NS = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 
@@ -42,6 +48,10 @@ FIG_CAP_NORM_RE = re.compile(
 )
 TABLE_CAPTION_PREFIX_RE = re.compile(
     r"^\s*Таблица[\s\u00a0]+([A-Za-zА-Яа-я]\.\d+|\d+(?:\.\d+)?)\s*[—–\-:.]?\s*(.+)$",
+    re.IGNORECASE,
+)
+TABLE_CONTINUATION_RE = re.compile(
+    r"^\s*Продолжение\s+таблицы(?:[\s\u00a0]+([A-Za-zА-Яа-я]\.\d+|\d+(?:\.\d+)?))?\b",
     re.IGNORECASE,
 )
 CHAPTER_RE = re.compile(r"^\s*(\d+)\.?\s+(.+)$")
@@ -326,7 +336,8 @@ def apply_black_borders(tbl_el):
     if tblPr is None:
         tblPr = OxmlElement("w:tblPr")
         tbl_el.insert(0, tblPr)
-      
+
+    # Выравниваем таблицу по центру страницы (актуально для узких таблиц вроде 3.3)
     jc = OxmlElement("w:jc")
     jc.set(qn("w:val"), "center")
     insert_tblPr_child(
@@ -382,6 +393,113 @@ def apply_black_borders(tbl_el):
                     run.bold = True
 
 
+def style_continuation_paragraph(p_el, num_str):
+    t_els = list(p_el.iter(qn("w:t")))
+    if t_els:
+        t_els[0].text = f"Продолжение таблицы\u00a0{num_str}"
+        t_els[0].set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+        for extra in t_els[1:]:
+            extra.text = ""
+    pw = Paragraph(p_el, None)
+    pw.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    pw.paragraph_format.first_line_indent = Cm(1.25)
+    pw.paragraph_format.left_indent = Cm(0)
+    pw.paragraph_format.right_indent = Cm(0)
+    pw.paragraph_format.line_spacing = 1.5
+    pw.paragraph_format.space_before = Pt(0)
+    pw.paragraph_format.keep_with_next = True
+    pw.paragraph_format.page_break_before = True
+
+
+def create_continuation_paragraph(doc, num_str):
+    p_el = OxmlElement("w:p")
+    pPr = OxmlElement("w:pPr")
+    style_ids = {s.get(qn("w:styleId")) for s in doc.styles.element.findall(qn("w:style"))}
+    if "TableCaption" in style_ids:
+        pStyle = OxmlElement("w:pStyle")
+        pStyle.set(qn("w:val"), "TableCaption")
+        pPr.append(pStyle)
+    p_el.append(pPr)
+
+    r_el = OxmlElement("w:r")
+    t_el = OxmlElement("w:t")
+    r_el.append(t_el)
+    p_el.append(r_el)
+
+    style_continuation_paragraph(p_el, num_str)
+    return p_el
+
+
+def split_single_table(doc, tbl_el, split_idx, num_str):
+    rows = tbl_el.findall(qn("w:tr"))
+    if split_idx <= 0 or split_idx >= len(rows):
+        return None
+
+    new_tbl = OxmlElement("w:tbl")
+    tblPr = tbl_el.find(qn("w:tblPr"))
+    if tblPr is not None:
+        new_tbl.append(copy.deepcopy(tblPr))
+    tblGrid = tbl_el.find(qn("w:tblGrid"))
+    if tblGrid is not None:
+        new_tbl.append(copy.deepcopy(tblGrid))
+
+    # Клонируем строку шапки в начало продолжения таблицы
+    header_clone = copy.deepcopy(rows[0])
+    for br in list(header_clone.iter(qn("w:lastRenderedPageBreak"))):
+        br.getparent().remove(br)
+    new_tbl.append(header_clone)
+
+    # Переносим строки начиная со split_idx во вторую часть таблицы
+    for r in rows[split_idx:]:
+        for br in list(r.iter(qn("w:lastRenderedPageBreak"))):
+            br.getparent().remove(br)
+        tbl_el.remove(r)
+        new_tbl.append(r)
+
+    cont_p = create_continuation_paragraph(doc, num_str)
+    parent = tbl_el.getparent()
+    pos = list(parent).index(tbl_el)
+    parent.insert(pos + 1, cont_p)
+    parent.insert(pos + 2, new_tbl)
+    return new_tbl
+
+
+def split_table_if_needed(doc, tbl_el, num_str, is_continuation):
+    last_tbl = tbl_el
+    split_count = 0
+
+    # 1. Явные разрывы из TABLE_SPLIT_ROWS (если таблица еще не была разделена)
+    explicit_rows = sorted(set(TABLE_SPLIT_ROWS.get(num_str, [])), reverse=True)
+    if explicit_rows and not is_continuation:
+        for r_idx in explicit_rows:
+            created = split_single_table(doc, tbl_el, r_idx, num_str)
+            if created is not None:
+                if split_count == 0:
+                    last_tbl = created
+                split_count += 1
+        return last_tbl, split_count
+
+    # 2. Автоматический разрыв по <w:lastRenderedPageBreak/> после сохранения документа в Word
+    curr_tbl = tbl_el
+    while True:
+        rows = curr_tbl.findall(qn("w:tr"))
+        found_idx = None
+        for r_idx in range(1, len(rows)):
+            if rows[r_idx].find(".//" + qn("w:lastRenderedPageBreak")) is not None:
+                found_idx = r_idx
+                break
+        if found_idx is None:
+            break
+        created = split_single_table(doc, curr_tbl, found_idx, num_str)
+        if created is None:
+            break
+        last_tbl = created
+        curr_tbl = created
+        split_count += 1
+
+    return last_tbl, split_count
+
+
 def fix_tables(doc, style_map):
     # 1. Настраиваем стиль Table Caption в styles.xml
     for st in doc.styles:
@@ -404,7 +522,9 @@ def fix_tables(doc, style_map):
     current_chapter = 0
     table_num_in_chapter = 0
     global_table_num = 0
+    last_num_str = "1"
     tables_fixed = 0
+    tables_split = 0
 
     for idx, ch in enumerate(children):
         if ch.tag == qn("w:p"):
@@ -417,57 +537,73 @@ def fix_tables(doc, style_map):
         elif ch.tag == qn("w:tbl"):
             apply_black_borders(ch)
             tables_fixed += 1
-            global_table_num += 1
-            table_num_in_chapter += 1
 
-            num_str = f"{current_chapter}.{table_num_in_chapter}" if current_chapter > 0 else str(global_table_num)
+            # Проверяем абзац непосредственно перед таблицей (пропуская закладки)
+            prev_el = ch.getprevious()
+            while prev_el is not None and prev_el.tag in (qn("w:bookmarkStart"), qn("w:bookmarkEnd")):
+                prev_el = prev_el.getprevious()
 
-            # Ищем абзац с названием таблицы прямо перед ней (пропуская закладки)
-            j = idx - 1
-            while j >= 0 and children[j].tag in (qn("w:bookmarkStart"), qn("w:bookmarkEnd")):
-                j -= 1
-            if j >= 0 and children[j].tag == qn("w:p") and is_table_caption_p(children[j], style_map):
-                cap_p = children[j]
-                t_els = list(cap_p.iter(qn("w:t")))
-                full_text = "".join(t.text or "" for t in t_els).strip()
-                if t_els and full_text:
-                    m = TABLE_CAPTION_PREFIX_RE.match(full_text)
-                    if m:
-                        num_str, title = m.group(1), m.group(2).strip()
-                    else:
-                        title = full_text
-                    t_els[0].text = f"Таблица\u00a0{num_str} {TABLE_DASH} {title}"
-                    t_els[0].set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
-                    for extra in t_els[1:]:
-                        extra.text = ""
+            is_continuation = False
+            if prev_el is not None and prev_el.tag == qn("w:p"):
+                prev_txt = get_p_text(prev_el).strip()
+                cont_m = TABLE_CONTINUATION_RE.match(prev_txt)
+                if cont_m:
+                    is_continuation = True
+                    num_str = cont_m.group(1) or last_num_str
+                    style_continuation_paragraph(prev_el, num_str)
 
-                reset_pPr_keeping_style(cap_p)
-                pw = Paragraph(cap_p, None)
-                pw.alignment = WD_ALIGN_PARAGRAPH.LEFT
-                pw.paragraph_format.first_line_indent = Cm(1.25)
-                pw.paragraph_format.left_indent = Cm(0)
-                pw.paragraph_format.right_indent = Cm(0)
-                pw.paragraph_format.line_spacing = 1.5
-                pw.paragraph_format.keep_with_next = True
+            if not is_continuation:
+                global_table_num += 1
+                table_num_in_chapter += 1
+                num_str = f"{current_chapter}.{table_num_in_chapter}" if current_chapter > 0 else str(global_table_num)
+
+                if prev_el is not None and prev_el.tag == qn("w:p") and is_table_caption_p(prev_el, style_map):
+                    t_els = list(prev_el.iter(qn("w:t")))
+                    full_text = "".join(t.text or "" for t in t_els).strip()
+                    if t_els and full_text:
+                        m = TABLE_CAPTION_PREFIX_RE.match(full_text)
+                        if m:
+                            num_str, title = m.group(1), m.group(2).strip()
+                        else:
+                            title = full_text
+                        t_els[0].text = f"Таблица\u00a0{num_str} {TABLE_DASH} {title}"
+                        t_els[0].set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                        for extra in t_els[1:]:
+                            extra.text = ""
+
+                    reset_pPr_keeping_style(prev_el)
+                    pw = Paragraph(prev_el, None)
+                    pw.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                    pw.paragraph_format.first_line_indent = Cm(1.25)
+                    pw.paragraph_format.left_indent = Cm(0)
+                    pw.paragraph_format.right_indent = Cm(0)
+                    pw.paragraph_format.line_spacing = 1.5
+                    pw.paragraph_format.keep_with_next = True
+
+            last_num_str = num_str
 
             # Применяем заданные ширины столбцов (если указаны в CUSTOM_TABLE_WIDTHS)
             if num_str in CUSTOM_TABLE_WIDTHS:
                 set_table_col_widths(ch, CUSTOM_TABLE_WIDTHS[num_str], text_width_dxa)
 
-            # Отступ в 1 абзац после таблицы (вешаем space_before на следующий абзац)
-            k = idx + 1
-            while k < len(children) and children[k].tag in (qn("w:bookmarkStart"), qn("w:bookmarkEnd")):
-                k += 1
-            if k < len(children) and children[k].tag == qn("w:p"):
-                next_p = children[k]
-                next_sid, _ = get_p_style(next_p, style_map)
-                if next_sid not in h1_ids:
-                    next_pw = Paragraph(next_p, None)
+            # Разрываем таблицу при наличии явных строк в TABLE_SPLIT_ROWS
+            # или маркеров переноса страницы Word (<w:lastRenderedPageBreak/>)
+            last_tbl, split_cnt = split_table_if_needed(doc, ch, num_str, is_continuation)
+            tables_split += split_cnt
+
+            # Отступ в 1 абзац после таблицы (вешаем space_before на абзац после последней части таблицы)
+            next_el = last_tbl.getnext()
+            while next_el is not None and next_el.tag in (qn("w:bookmarkStart"), qn("w:bookmarkEnd")):
+                next_el = next_el.getnext()
+            if next_el is not None and next_el.tag == qn("w:p"):
+                next_sid, _ = get_p_style(next_el, style_map)
+                if next_sid not in h1_ids and not TABLE_CONTINUATION_RE.match(get_p_text(next_el)):
+                    next_pw = Paragraph(next_el, None)
                     target = Pt(FIGURE_SPACE_PT)
                     if next_pw.paragraph_format.space_before is None or next_pw.paragraph_format.space_before < target:
                         next_pw.paragraph_format.space_before = target
 
-    return tables_fixed
+    return tables_fixed, tables_split
 
 
 def fix_formulas(doc):
@@ -747,9 +883,9 @@ def fix_docx(path):
             )
             captions_fixed += 1
 
-    # 3. Списки, таблицы, формулы, главы, приложения, выводы, кавычки и автопереносы
+    # 3. Списки, таблицы (включая разрывы), формулы, главы, приложения, выводы, кавычки и автопереносы
     fix_lists(doc)
-    tables_fixed = fix_tables(doc, style_map)
+    tables_fixed, tables_split = fix_tables(doc, style_map)
     fix_formulas(doc)
     prefix_chapters(doc)
     format_appendices(doc)
@@ -761,7 +897,7 @@ def fix_docx(path):
     print(
         f"[fix_docx] OK: {path} | "
         f"оберток: {unwrapped}, картинок: {images_fixed}, "
-        f"подписей рис.: {captions_fixed}, таблиц: {tables_fixed}"
+        f"подписей рис.: {captions_fixed}, таблиц: {tables_fixed} (разрывов: {tables_split})"
     )
 
 
