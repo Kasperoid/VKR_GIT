@@ -402,7 +402,7 @@
 
 Исходя из описаний связей и таблиц базы данных, сформирована общая схема (@fig-db-scheme).
 
-![Схема базы данных](data/db-scheme.png){#fig-db-scheme fig-align="center" width="75%"}
+![Схема базы данных](data/db-scheme.png){#fig-db-scheme fig-align="center" width="80%"}
 
 ### Создание модуля поведенческого профилирования
 
