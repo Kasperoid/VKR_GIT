@@ -678,7 +678,7 @@ def format_appendices(doc):
             m = APP_H2_RE.match(full_text)
             if m:
                 num, title = m.group(1), m.group(2).strip()
-                t_els[0].text = f"Приложение А.{num} — {title}"
+                t_els[0].text = f"Приложение А.{num} - {title}"
                 for extra in t_els[1:]:
                     extra.text = ""
                 continue
