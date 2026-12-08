@@ -141,6 +141,7 @@ $$ {#eq-cos}
 #| fig-align: "center"
 #| fig-height: 4
 #| fig-width: 8
+#| out-width: "65%"
 
 library(ggplot2)
 library(readr)
@@ -183,6 +184,7 @@ ggplot(df_share, aes(x = platform, y = share)) +
 #| fig-align: "center"
 #| fig-height: 4.5
 #| fig-width: 9
+#| out-width: "65%"
 
 library(ggplot2)
 library(readr)

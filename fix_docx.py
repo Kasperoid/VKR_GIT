@@ -9,23 +9,24 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Pt
 from docx.text.paragraph import Paragraph
+from docx.text.run import Run
 
 # Основные настраиваемые параметры
 FIGURE_SPACE_PT = 21  # 1 пустая строка (14 пт × 1,5)
 FIRST_LINE_DXA = str(int(round(1.25 * 566.929)))  # 709 dxa = 1,25 см
-TABLE_DASH = "–"  # среднее тире (замените на "-", если нужен обычный дефис)
+TABLE_DASH = "-"  # среднее тире (замените на "-", если нужен обычный дефис)
 
 # Ширины столбцов в % (сумма = 100) для таблиц, которые Pandoc сжимает слишком узко
 CUSTOM_TABLE_WIDTHS = {
+    "1.1": [20, 18, 32, 30],
     "3.1": [20, 18, 38, 24],
-    "3.2": [22, 20, 36, 22],
-    "4.1": [10, 18, 16, 14, 14, 14, 14]
+    "3.2": [22, 20, 36, 22]
 }
 
 # Номера таблиц и индексы строк (1 = первая строка данных после шапки),
 # перед которыми нужно разорвать таблицу при сборке Quarto и вставить «Продолжение таблицы X.Y».
 # Пример: {"1.1": [4], "3.2": [11]}
-TABLE_SPLIT_ROWS = {"1.1": [3], "3.1": [4, 5], "3.2": [2, 11, 19], "4.1": [2], "4.3": [3], "4.4": [4]}
+TABLE_SPLIT_ROWS = {"3.1": [5], "3.2": [4, 15]}
 
 MATH_NS = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 
@@ -381,6 +382,9 @@ def apply_black_borders(tbl_el):
             pPr = p_el.find(qn("w:pPr"))
             is_list = pPr is not None and pPr.find(qn("w:numPr")) is not None
             pw = Paragraph(p_el, None)
+            
+            for r_el in p_el.iter(qn("w:r")):
+                Run(r_el, pw).font.size = Pt(10)
 
             if not is_list:
                 pw.paragraph_format.first_line_indent = Cm(0)
