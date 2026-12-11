@@ -4,10 +4,11 @@ project:
     - python3 fix_docx.py
 
 book:
-  title: "Выпускная квалификационная работа"
-  author: "Устинов И. А., БИСО-01-21"
+  title: ""
+  author: []
   chapters:
     - index.qmd
+    - chapters/listOfAbbr/listOfAbbr.qmd
     - chapters/intro/intro.qmd
     - chapters/chapter1/chapter1.qmd
     - chapters/chapter2/chapter2.qmd
@@ -22,7 +23,7 @@ mainfont: "Times New Roman"
 
 crossref:
   fig-title: "Рисунок"
-  fig-prefix: "рис."
+  fig-prefix: "рисунок"
   tbl-title: "Таблица"
   tbl-prefix: "табл."
   sec-prefix: "Приложение"

@@ -4,10 +4,10 @@ import os
 import re
 import sys
 from docx import Document
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
-from docx.shared import Cm, Pt
+from docx.shared import Cm, Emu, Pt
 from docx.text.paragraph import Paragraph
 from docx.text.run import Run
 
@@ -26,9 +26,10 @@ CUSTOM_TABLE_WIDTHS = {
 # Номера таблиц и индексы строк (1 = первая строка данных после шапки),
 # перед которыми нужно разорвать таблицу при сборке Quarto и вставить «Продолжение таблицы X.Y».
 # Пример: {"1.1": [4], "3.2": [11]}
-TABLE_SPLIT_ROWS = {"3.1": [5], "3.2": [4, 15]}
+TABLE_SPLIT_ROWS = {"3.1": [2, 5], "3.2": [3, 14]}
 
 MATH_NS = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
+FORMULA_NUMBER_RE = re.compile(r"\s{2,}(\((?:[A-Za-zА-Яа-яЁё]\.)?\d+(?:\.\d+)*\))\s*$")
 
 CAPTION_STYLE_KEYS = {
     "imagecaption", "image caption",
@@ -56,7 +57,7 @@ TABLE_CONTINUATION_RE = re.compile(
     r"^\s*Продолжение\s+таблицы(?:[\s\u00a0]+([A-Za-zА-Яа-я]\.\d+|\d+(?:\.\d+)?))?\b",
     re.IGNORECASE,
 )
-CHAPTER_RE = re.compile(r"^\s*(\d+)\.?\s+(.+)$")
+HEADING_STYLE_RE = re.compile(r"(?:FrontMatter )?(?:Heading|Заголовок)\s*[1-9]", re.IGNORECASE)
 CHAPTER_NUM_RE = re.compile(r"^\s*(?:ГЛАВА\s+)?(\d+)\.?\s+", re.IGNORECASE)
 APP_H1_RE = re.compile(r"^\s*(?:Appendix|Приложение)\s+[AА]\s*[—–\-.:]?\s*(.+)$", re.IGNORECASE)
 APP_H2_RE = re.compile(r"^\s*[AА]\.(\d+)\.?\s+(.+)$")
@@ -611,44 +612,98 @@ def fix_tables(doc, style_map):
     return tables_fixed, tables_split
 
 
+def extract_formula_number(math):
+    # Pandoc помещает номер после пробелов в конце редактируемой формулы.
+    tail = []
+    for child in reversed(math):
+        text = child.find(qn("m:t"))
+        if child.tag != qn("m:r") or text is None:
+            break
+        tail.append((child, text))
+
+    tail.reverse()
+    match = FORMULA_NUMBER_RE.search("".join(text.text or "" for _, text in tail))
+    if not match:
+        return None
+
+    remaining = match.start()
+    for run, text in tail:
+        value = text.text or ""
+        if remaining <= 0:
+            math.remove(run)
+        elif remaining < len(value):
+            text.text = value[:remaining]
+        remaining -= len(value)
+    return match.group(1)
+
+
 def fix_formulas(doc):
     for p_el in doc.element.body.iter(qn("w:p")):
         if not is_display_formula_p(p_el):
             continue
-        pw = Paragraph(p_el, None)
-        pw.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        pw.paragraph_format.first_line_indent = Cm(0)
-        pw.paragraph_format.left_indent = Cm(0)
-        pw.paragraph_format.right_indent = Cm(0)
-        pw.paragraph_format.space_before = Pt(FIGURE_SPACE_PT)
-        pw.paragraph_format.space_after = Pt(FIGURE_SPACE_PT)
+        paragraph = Paragraph(p_el, None)
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        fmt = paragraph.paragraph_format
+        fmt.first_line_indent = Cm(0)
+        fmt.left_indent = Cm(0)
+        fmt.right_indent = Cm(0)
+        fmt.space_before = Pt(FIGURE_SPACE_PT)
+        fmt.space_after = Pt(FIGURE_SPACE_PT)
+
+        display = p_el.find(qn("m:oMathPara"))
+        if display is None:
+            continue
+        math_elements = display.findall(qn("m:oMath"))
+        if len(math_elements) != 1:
+            continue
+        math = math_elements[0]
+        number = extract_formula_number(math)
+        if number is None:
+            continue
+
+        section = doc.sections[0]
+        text_width = section.page_width - section.left_margin - section.right_margin
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        fmt.tab_stops.clear_all()
+        fmt.tab_stops.add_tab_stop(Emu(text_width // 2), WD_TAB_ALIGNMENT.CENTER)
+        fmt.tab_stops.add_tab_stop(Emu(text_width), WD_TAB_ALIGNMENT.RIGHT)
+
+        # Два табулятора независимо выравнивают формулу и её номер.
+        first_tab = paragraph.add_run("\t")
+        number_run = paragraph.add_run("\t" + number)
+        display.addprevious(first_tab._r)
+        display.addprevious(math)
+        display.addprevious(number_run._r)
+        p_el.remove(display)
 
 
-def prefix_chapters(doc, prefix="ГЛАВА"):
+def format_chapter_headings(doc):
     h1_ids = get_style_ids_by_name(doc, "heading 1") | {"Heading1", "1"}
-
-    for p_el in doc.element.body.iter(qn("w:p")):
-        pPr = p_el.find(qn("w:pPr"))
-        if pPr is None:
-            continue
-        pStyle = pPr.find(qn("w:pStyle"))
-        if pStyle is None or pStyle.get(qn("w:val")) not in h1_ids:
+    for paragraph in doc.paragraphs:
+        if paragraph.style.style_id not in h1_ids:
             continue
 
-        t_els = list(p_el.iter(qn("w:t")))
-        full_text = "".join(t.text or "" for t in t_els)
-        if full_text.lstrip().upper().startswith(prefix.upper()):
+        text = get_p_text(paragraph._p)
+        number = CHAPTER_NUM_RE.match(text)
+        if number is None or number.end() == len(text):
             continue
 
-        m = CHAPTER_RE.match(full_text)
-        if not m:
-            continue
+        prefix = f"{number.group(1)} "
+        if text[:number.end()] != prefix:
+            remaining = number.end()
+            for node in paragraph._p.iter(qn("w:t")):
+                if not node.text:
+                    continue
+                value = node.text
+                node.text = prefix + value[remaining:]
+                prefix = ""
+                remaining -= len(value)
+                if remaining <= 0:
+                    break
 
-        num, title = m.group(1), m.group(2)
-        if t_els:
-            t_els[0].text = f"{prefix} {num}. {title}"
-            for extra in t_els[1:]:
-                extra.text = ""
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        paragraph.paragraph_format.first_line_indent = Cm(1.25)
+        paragraph.paragraph_format.left_indent = Cm(0)
 
 
 def format_appendices(doc):
@@ -691,6 +746,53 @@ def format_appendices(doc):
         for t in t_els:
             if t.text and ("A." in t.text or "А." in t.text):
                 t.text = APP_REF_RE.sub(lambda m: f"Приложение{m.group(1)}А.{m.group(2)}", t.text)
+
+
+def fix_abstract_keywords(doc):
+    in_abstract = False
+
+    for paragraph in doc.paragraphs:
+        text = " ".join(paragraph.text.split())
+        if text.casefold() == "реферат":
+            in_abstract = True
+            continue
+
+        if not in_abstract:
+            continue
+        if HEADING_STYLE_RE.fullmatch(paragraph.style.name or ""):
+            break
+
+        # В реферате ключевые слова записаны прописными буквами через запятые.
+        if text.casefold().startswith("ключевые слова:") or ("," in text and text.isupper()):
+            paragraph.paragraph_format.first_line_indent = Cm(0)
+            break
+
+
+def fix_abbreviation_list(doc):
+    section_titles = {
+        "перечень сокращений и обозначений",
+        "список сокращений и обозначений",
+        "список используемых сокращений и обозначений",
+        "перечень используемых сокращений и обозначений",
+        "определения, обозначения и сокращения",
+    }
+    in_abbreviation_list = False
+
+    for paragraph in doc.paragraphs:
+        text = " ".join(paragraph.text.split())
+        if text.casefold() in section_titles:
+            in_abbreviation_list = True
+            continue
+
+        style_name = paragraph.style.name or ""
+        if HEADING_STYLE_RE.fullmatch(style_name):
+            in_abbreviation_list = False
+            continue
+
+        if in_abbreviation_list and re.match(r"^.+?\s+[—–-]\s+\S", text):
+            indent = paragraph.paragraph_format
+            indent.first_line_indent = Cm(0)
+            indent.left_indent = Cm(0)
 
 
 def fix_conclusions(doc):
@@ -830,6 +932,65 @@ def collect_target_docx_files():
     return result
 
 
+def fix_toc_position(doc):
+    body = doc.element.body
+    marker = next((p for p in body.findall(qn("w:p"))
+                   if get_p_text(p).strip() == "TOC_PLACEHOLDER"), None)
+    toc = next((el for el in body.findall(qn("w:sdt"))
+                if any(re.match(r"^\s*TOC(?:\s|$)", t.text or "", re.I)
+                       for t in el.iter(qn("w:instrText")))
+                or any(g.get(qn("w:val"), "").lower() == "table of contents"
+                       for g in el.iter(qn("w:docPartGallery")))), None)
+    if marker is None or toc is None:
+        print("[fix_docx] Маркер или автоматическое содержание не найдено")
+        return
+
+    # Исключаем заголовки титульной части из автоматического оглавления.
+    for el in list(body)[:list(body).index(marker)]:
+        if el is toc:
+            continue
+        for p in el.iter(qn("w:p")):
+            pw = Paragraph(p, doc)
+            if re.match(r"^heading\s*[1-9]$", pw.style.name or "", re.I):
+                # Сохраняем вид заголовка, но убираем его стиль из оглавления.
+                name = "FrontMatter " + pw.style.name
+                if name not in doc.styles:
+                    from docx.enum.style import WD_STYLE_TYPE
+                    st = doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+                    st.base_style = pw.style
+                    outline = OxmlElement("w:outlineLvl")
+                    outline.set(qn("w:val"), "9")
+                    st.element.get_or_add_pPr().append(outline)
+                pw.style = doc.styles[name]
+            pPr = p.get_or_add_pPr()
+            for old in list(pPr.findall(qn("w:outlineLvl"))):
+                pPr.remove(old)
+            outline = OxmlElement("w:outlineLvl")
+            outline.set(qn("w:val"), "9")
+            pPr.append(outline)
+
+    marker.addnext(toc)
+    body.remove(marker)
+    first = next(toc.iter(qn("w:p")), None)
+    if first is not None:
+        Paragraph(first, doc).paragraph_format.page_break_before = True
+    following = toc.getnext()
+    while following is not None and following.tag in (qn("w:bookmarkStart"), qn("w:bookmarkEnd")):
+        following = following.getnext()
+    if following is not None and following.tag == qn("w:p"):
+        Paragraph(following, doc).paragraph_format.page_break_before = True
+    for field in toc.iter(qn("w:fldChar")):
+        if field.get(qn("w:fldCharType")) == "begin":
+            field.set(qn("w:dirty"), "true")
+    settings = doc.settings.element
+    update = settings.find(qn("w:updateFields"))
+    if update is None:
+        update = OxmlElement("w:updateFields")
+        settings.append(update)
+    update.set(qn("w:val"), "true")
+    print("[fix_docx] Содержание перенесено после index.qmd")
+
+
 def fix_docx(path):
     doc = Document(path)
     style_map = get_style_name_map(doc)
@@ -892,12 +1053,15 @@ def fix_docx(path):
     fix_lists(doc)
     tables_fixed, tables_split = fix_tables(doc, style_map)
     fix_formulas(doc)
-    prefix_chapters(doc)
+    format_chapter_headings(doc)
     format_appendices(doc)
     fix_conclusions(doc)
     fix_quotes(doc, style_map)
     fix_hyphenation_and_lang(doc)
 
+    fix_toc_position(doc)
+    fix_abstract_keywords(doc)
+    fix_abbreviation_list(doc)
     doc.save(path)
     print(
         f"[fix_docx] OK: {path} | "
