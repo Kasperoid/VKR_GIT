@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2&nbsp; РАЗРАБОТКА АРХИТЕКТУРЫ СИСТЕМЫ – Выпускная квалификационная работа</title>
+<title>2&nbsp; РАЗРАБОТКА АРХИТЕКТУРЫ СИСТЕМЫ</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -150,11 +150,6 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Выпускная квалификационная работа</a> 
-    </div>
-      </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Search"></div>
@@ -165,7 +160,13 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">СПИСОК СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ</span></a>
+ <span class="menu-text">РЕФЕРАТ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/listOfAbbr/listOfAbbr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -272,7 +273,7 @@ window.Quarto = {
 </header>
 
 
-<p>Разрабатываемая система представляет собой программный комплекс, состоящий из серверной части и клиентской, которая реализована в виде мобильного приложения. На рисунке ниже показана ее схема (<a href="#fig-system-scheme" class="quarto-xref">рис.&nbsp;<span>2.1</span></a>).</p>
+<p>Разрабатываемая система представляет собой программный комплекс, состоящий из серверной части и клиентской, которая реализована в виде мобильного приложения. На рисунке ниже показана ее схема (<a href="#fig-system-scheme" class="quarto-xref">рисунок&nbsp;<span>2.1</span></a>).</p>
 <div id="fig-system-scheme" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-system-scheme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -383,7 +384,10 @@ x_{sin} = \sin \left( 2\pi * \frac{x}{P} \right)
 <p><span id="eq-cos"><span class="math display">\[
 x_{cos} = \cos \left( 2\pi * \frac{x}{P} \right)
 \tag{2.2}\]</span></span></p>
-<p>где x - значение циклического параметра (например, понедельник = 0), P - период цикла (например, 7 - количество дней в неделе), <span class="math inline">\(x_{sin}\)</span> и <span class="math inline">\(x_{cos}\)</span> - закодированные значения, которые передаются в модель.</p>
+<p>где</p>
+<p>x - значение циклического параметра (например, понедельник = 0)</p>
+<p>P - период цикла (например, 7 - количество дней в неделе)</p>
+<p><span class="math inline">\(x_{sin}\)</span> и <span class="math inline">\(x_{cos}\)</span> - закодированные значения, которые передаются в модель</p>
 </section>
 <section id="модуль-обучения" class="level4" data-number="2.1.5.2">
 <h4 data-number="2.1.5.2" class="anchored" data-anchor-id="модуль-обучения"><span class="header-section-number">2.1.5.2</span> Модуль обучения</h4>
@@ -400,7 +404,7 @@ x_{cos} = \cos \left( 2\pi * \frac{x}{P} \right)
 <section id="клиентская-часть" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="клиентская-часть"><span class="header-section-number">2.2</span> Клиентская часть</h2>
 <p>В качестве инструмента взаимодействия пользователя с системой мониторинга стоит рассматривать мобильное приложение, так как оно обеспечивает непрерывный доступ к информации, то есть в случае обнаружения подозрительной сетевой активности пользователь может быть оперативно проинформирован с помощью уведомлений в интерфейсе приложения. Кроме того, современные мобильные операционные системы имеют встроенную поддержку управления VPN-конфигурациями, что значительно упрощает процесс подключения устройства к выделенному серверу.</p>
-<p>Также по состоянию на июль 2026 года доля мобильного трафика составляет подавляющее большинство – 65,39%, тогда как на настольные компьютеры приходится лишь 33,21% (<a href="#fig-traffic-share" class="quarto-xref">рис.&nbsp;<span>2.2</span></a>) <span class="citation" data-cites="stat_usage_phones">[<a href="../../references/references.html#ref-stat_usage_phones" role="doc-biblioref">2</a>]</span>.</p>
+<p>Также по состоянию на июль 2026 года доля мобильного трафика составляет подавляющее большинство – 65,39%, тогда как на настольные компьютеры приходится лишь 33,21% (<a href="#fig-traffic-share" class="quarto-xref">рисунок&nbsp;<span>2.2</span></a>) <span class="citation" data-cites="stat_usage_phones">[<a href="../../references/references.html#ref-stat_usage_phones" role="doc-biblioref">2</a>]</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-traffic-share" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
@@ -415,7 +419,7 @@ x_{cos} = \cos \left( 2\pi * \frac{x}{P} \right)
 </div>
 </div>
 </div>
-<p>Ретроспективный анализ за годовой период подтверждает стабильность распределения доли трафика по платформам (<a href="#fig-traffic-trend" class="quarto-xref">рис.&nbsp;<span>2.3</span></a>) <span class="citation" data-cites="stat_usage_phones">[<a href="../../references/references.html#ref-stat_usage_phones" role="doc-biblioref">2</a>]</span>.</p>
+<p>Ретроспективный анализ за годовой период подтверждает стабильность распределения доли трафика по платформам (<a href="#fig-traffic-trend" class="quarto-xref">рисунок&nbsp;<span>2.3</span></a>) <span class="citation" data-cites="stat_usage_phones">[<a href="../../references/references.html#ref-stat_usage_phones" role="doc-biblioref">2</a>]</span>.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div id="fig-traffic-trend" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">

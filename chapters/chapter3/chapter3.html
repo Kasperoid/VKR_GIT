@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; ПРАКТИЧЕСКАЯ РЕАЛИЗАЦИЯ И ТЕСТИРОВАНИЕ МНОГОУРОВНЕВОЙ СИСТЕМЫ ЗАЩИТЫ ПОЛЬЗОВАТЕЛЕЙ ОТ ВРЕДОНОСНОЙ СЕТЕВОЙ АКТИВНОСТИ С ИСПОЛЬЗОВАНИЕМ ПОВЕДЕНЧЕСКОГО ПРОФИЛИРОВАНИЯ – Выпускная квалификационная работа</title>
+<title>3&nbsp; ПРАКТИЧЕСКАЯ РЕАЛИЗАЦИЯ И ТЕСТИРОВАНИЕ МНОГОУРОВНЕВОЙ СИСТЕМЫ ЗАЩИТЫ ПОЛЬЗОВАТЕЛЕЙ ОТ ВРЕДОНОСНОЙ СЕТЕВОЙ АКТИВНОСТИ С ИСПОЛЬЗОВАНИЕМ ПОВЕДЕНЧЕСКОГО ПРОФИЛИРОВАНИЯ</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -101,11 +101,6 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Выпускная квалификационная работа</a> 
-    </div>
-      </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Search"></div>
@@ -116,7 +111,13 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">СПИСОК СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ</span></a>
+ <span class="menu-text">РЕФЕРАТ</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/listOfAbbr/listOfAbbr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -279,7 +280,7 @@ ul.task-list li input[type="checkbox"] {
 <li><p>Клиентам выделяется подсеть 10.8.0.0/24;</p></li>
 <li><p>После инициализации служба понижает свои привилегии, работая от имени непривилегированного пользователя nobody и группы nogroup.</p></li>
 </ul>
-<p>На рисунке ниже показано содержимое созданного файла server.conf (<a href="#fig-server-conf" class="quarto-xref">рис.&nbsp;<span>3.1</span></a>).</p>
+<p>На рисунке ниже показано содержимое созданного файла server.conf (<a href="#fig-server-conf" class="quarto-xref">рисунок&nbsp;<span>3.1</span></a>).</p>
 <div id="fig-server-conf" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-server-conf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -290,7 +291,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>После генерации всех необходимых файлов директория openvpn имеет следующую структуру и наполнение (<a href="#fig-opnvpn_directory" class="quarto-xref">рис.&nbsp;<span>3.2</span></a>).</p>
+<p>После генерации всех необходимых файлов директория openvpn имеет следующую структуру и наполнение (<a href="#fig-opnvpn_directory" class="quarto-xref">рисунок&nbsp;<span>3.2</span></a>).</p>
 <div id="fig-opnvpn_directory" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opnvpn_directory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -303,7 +304,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>Исходя из наполнения директории, можно выделить перечень важных файлов и поддиректорий:</p>
 <ul>
-<li>server.conf - основной конфигурационный файл, определяет, как сервер принимает подключения, по каким правилам шифрует трафик и какую сеть выделяет клиентам. Содержимое показано ранее (см. <a href="#fig-server-conf" class="quarto-xref">рис.&nbsp;<span>3.1</span></a>);</li>
+<li>server.conf - основной конфигурационный файл, определяет, как сервер принимает подключения, по каким правилам шифрует трафик и какую сеть выделяет клиентам. Содержимое показано ранее (см. <a href="#fig-server-conf" class="quarto-xref">рисунок&nbsp;<span>3.1</span></a>);</li>
 <li>ca.crt - корневой сертификат удостоверяющего центра;</li>
 <li>server.crt - сертификат сервера, содержит его публичный ключ и подтверждение подлинности от удостоверяющего центра;</li>
 <li>server.key - закрытый ключ сервера;</li>
@@ -312,7 +313,7 @@ ul.task-list li input[type="checkbox"] {
 <li>crl.pem - список отозванных сертификатов;</li>
 <li>ipp.txt - файл пула IP-адресов. Сервер сохраняет в нем связку между идентификаторами клиентов и выданными IP-адресами, чтобы при переподключении выдавать пользователю тот же IP.</li>
 </ul>
-<p>После настройки инструмента производится проверка статуса работы (<a href="#fig-opnvpn_status" class="quarto-xref">рис.&nbsp;<span>3.3</span></a>).</p>
+<p>После настройки инструмента производится проверка статуса работы (<a href="#fig-opnvpn_status" class="quarto-xref">рисунок&nbsp;<span>3.3</span></a>).</p>
 <div id="fig-opnvpn_status" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-opnvpn_status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -326,7 +327,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Так как подключаться к виртуальной частной сети могут несколько пользователей, то необходимо разделить их трафик для корректного анализа, с этой целью применяется инструмент incrontab и лог-файл status-server.log.</p>
 <ul>
 <li>incrontab - демон, запускающий программы по событиям файловой системы;</li>
-<li>status-server.log - журнал событий, содержащий статистику подключенных клиентов, которая обновляется раз в минуту, данный лог-файл содержит информацию об идентификаторе клиента и его IP-адресе (<a href="#fig-status-server-log" class="quarto-xref">рис.&nbsp;<span>3.4</span></a>).</li>
+<li>status-server.log - журнал событий, содержащий статистику подключенных клиентов, которая обновляется раз в минуту, данный лог-файл содержит информацию об идентификаторе клиента и его IP-адресе (<a href="#fig-status-server-log" class="quarto-xref">рисунок&nbsp;<span>3.4</span></a>).</li>
 </ul>
 <div id="fig-status-server-log" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -347,7 +348,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="настройка-анализатора-сетевого-трафика-zeek" class="level4" data-number="3.1.2.2">
 <h4 data-number="3.1.2.2" class="anchored" data-anchor-id="настройка-анализатора-сетевого-трафика-zeek"><span class="header-section-number">3.1.2.2</span> Настройка анализатора сетевого трафика Zeek</h4>
-<p>Для генерации подробных журналов событий о сетевых соединениях используется инструмент Zeek. По умолчанию пакет инструмента не включен в репозиторий Ubuntu, поэтому необходимо добавить репозиторий в APT. После установки и добавления Zeek в системную переменную производится проверка корректности установки (<a href="#fig-zeek-ver" class="quarto-xref">рис.&nbsp;<span>3.5</span></a>).</p>
+<p>Для генерации подробных журналов событий о сетевых соединениях используется инструмент Zeek. По умолчанию пакет инструмента не включен в репозиторий Ubuntu, поэтому необходимо добавить репозиторий в APT. После установки и добавления Zeek в системную переменную производится проверка корректности установки (<a href="#fig-zeek-ver" class="quarto-xref">рисунок&nbsp;<span>3.5</span></a>).</p>
 <div id="fig-zeek-ver" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-zeek-ver-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -358,7 +359,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>По умолчанию анализатор просматривает сетевой трафик, проходящий через сетевой интерфейс eth0, однако клиенты подключаются к tun0, поэтому необходимо настроить zeek на прослушивание пакетов пользователей виртуальной частной сети OpenVPN. Для такой настройки необходимо обратиться к файлу node.cfg, который является основным конфигурационным файлом, в нем необходимо указать нужный интерфейс (<a href="#fig-node-cfg" class="quarto-xref">рис.&nbsp;<span>3.6</span></a>).</p>
+<p>По умолчанию анализатор просматривает сетевой трафик, проходящий через сетевой интерфейс eth0, однако клиенты подключаются к tun0, поэтому необходимо настроить zeek на прослушивание пакетов пользователей виртуальной частной сети OpenVPN. Для такой настройки необходимо обратиться к файлу node.cfg, который является основным конфигурационным файлом, в нем необходимо указать нужный интерфейс (<a href="#fig-node-cfg" class="quarto-xref">рисунок&nbsp;<span>3.6</span></a>).</p>
 <div id="fig-node-cfg" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-node-cfg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -369,7 +370,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Также следует провести конфигурацию взаимодействия анализатора с базой данных SQLite. Так как инструмент Zeek позволяет создавать большое количество разнообразных журналов событий, то возникает проблема нагрузки базы данных информацией из неиспользуемых лог-файлов, создаваемых средством. Таким образом, был написан скрипт zeekDb, позволяющий сохранять данные из следующих источников: conn.log, dns.log, ssl.log, intel.log. На рисунке ниже показан созданный код (<a href="#fig-zeekDb" class="quarto-xref">рис.&nbsp;<span>3.7</span></a>).</p>
+<p>Также следует провести конфигурацию взаимодействия анализатора с базой данных SQLite. Так как инструмент Zeek позволяет создавать большое количество разнообразных журналов событий, то возникает проблема нагрузки базы данных информацией из неиспользуемых лог-файлов, создаваемых средством. Таким образом, был написан скрипт zeekDb, позволяющий сохранять данные из следующих источников: conn.log, dns.log, ssl.log, intel.log. На рисунке ниже показан созданный код (<a href="#fig-zeekDb" class="quarto-xref">рисунок&nbsp;<span>3.7</span></a>).</p>
 <div id="fig-zeekDb" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-zeekDb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -386,7 +387,7 @@ ul.task-list li input[type="checkbox"] {
 <li><p>$path=“путь к базе данных” - указывает путь к файлу базы данных.</p></li>
 </ul>
 <p>Соответственно, для каждого из вышеупомянутых лог-файлов создается отдельное правило, для их применения используются функции Log::add_filter.</p>
-<p>Для подключения самописных скриптов и внешних плагинов в Zeek необходимо внести изменения в главный пользовательский конфигурационный файл local.zeek (<a href="#fig-local-zeek" class="quarto-xref">рис.&nbsp;<span>3.8</span></a>).</p>
+<p>Для подключения самописных скриптов и внешних плагинов в Zeek необходимо внести изменения в главный пользовательский конфигурационный файл local.zeek (<a href="#fig-local-zeek" class="quarto-xref">рисунок&nbsp;<span>3.8</span></a>).</p>
 <div id="fig-local-zeek" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-local-zeek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -397,8 +398,8 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Для установки пользовательского плагина geoip-conn используется стандартный менеджер пакетов Zeek. После успешной загрузки и сборки необходимо добавить данное расширение в файл local.zeek (<a href="#fig-local-zeek" class="quarto-xref">рис.&nbsp;<span>3.8</span></a>).</p>
-<p>Также имеется расширение zeek-intelligence-feeds, в отличие от предыдущего, оно будет устанавливаться из репозитория системы контроля версий GitHub путем клонирования. После успешного переноса файлов плагина на сервер производится добавление данного подключаемого модуля в настроечный файл local.zeek (<a href="#fig-local-zeek" class="quarto-xref">рис.&nbsp;<span>3.8</span></a>). Стоит обратить внимание на содержимое склонированного репозитория, в нем содержатся перечни известных индикаторов компрометации, поскольку данные списки изменяются несколько раз в день, то создан скрипт zeek_update.sh (<a href="#fig-zeek-update-sh" class="quarto-xref">рис.&nbsp;<span>3.9</span></a>).</p>
+<p>Для установки пользовательского плагина geoip-conn используется стандартный менеджер пакетов Zeek. После успешной загрузки и сборки необходимо добавить данное расширение в файл local.zeek (<a href="#fig-local-zeek" class="quarto-xref">рисунок&nbsp;<span>3.8</span></a>).</p>
+<p>Также имеется расширение zeek-intelligence-feeds, в отличие от предыдущего, оно будет устанавливаться из репозитория системы контроля версий GitHub путем клонирования. После успешного переноса файлов плагина на сервер производится добавление данного подключаемого модуля в настроечный файл local.zeek (<a href="#fig-local-zeek" class="quarto-xref">рисунок&nbsp;<span>3.8</span></a>). Стоит обратить внимание на содержимое склонированного репозитория, в нем содержатся перечни известных индикаторов компрометации, поскольку данные списки изменяются несколько раз в день, то создан скрипт zeek_update.sh (<a href="#fig-zeek-update-sh" class="quarto-xref">рисунок&nbsp;<span>3.9</span></a>).</p>
 <div id="fig-zeek-update-sh" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-zeek-update-sh-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -409,7 +410,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Данный код принудительно обновляет базу индикаторов компрометации до самой актуальной версии из репозитория. Чтобы обеспечить выполнение скрипта 1 раз в 24 часа, необходимо добавить задачу в планировщик cron (<a href="#fig-zeek-update-cron" class="quarto-xref">рис.&nbsp;<span>3.10</span></a>).</p>
+<p>Данный код принудительно обновляет базу индикаторов компрометации до самой актуальной версии из репозитория. Чтобы обеспечить выполнение скрипта 1 раз в 24 часа, необходимо добавить задачу в планировщик cron (<a href="#fig-zeek-update-cron" class="quarto-xref">рисунок&nbsp;<span>3.10</span></a>).</p>
 <div id="fig-zeek-update-cron" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-zeek-update-cron-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -420,7 +421,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>В качестве проверки на успешную установку производится запуск zeek и проверка его статуса (<a href="#fig-zeek-start" class="quarto-xref">рис.&nbsp;<span>3.11</span></a>).</p>
+<p>В качестве проверки на успешную установку производится запуск zeek и проверка его статуса (<a href="#fig-zeek-start" class="quarto-xref">рисунок&nbsp;<span>3.11</span></a>).</p>
 <div id="fig-zeek-start" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-zeek-start-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -431,7 +432,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>При успешной конфигурации плагинов в базе данных SQLite должны появиться записи журналов событий, в conn информация о геолокации и в intel данные о подозрительных сетевых пакетах (<a href="#fig-bd-conn-intel-start" class="quarto-xref">рис.&nbsp;<span>3.12</span></a>).</p>
+<p>При успешной конфигурации плагинов в базе данных SQLite должны появиться записи журналов событий, в conn информация о геолокации и в intel данные о подозрительных сетевых пакетах (<a href="#fig-bd-conn-intel-start" class="quarto-xref">рисунок&nbsp;<span>3.12</span></a>).</p>
 <div id="fig-bd-conn-intel-start" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bd-conn-intel-start-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -637,7 +638,7 @@ ul.task-list li input[type="checkbox"] {
 <li><p>Таблица vpn_users соединена с ssl связью типа «один-ко-многим» (внешний ключ id.orig_h ссылается на уникальное поле ip_addr). Один пользователь инициирует множество ssl-сессий;</p></li>
 <li><p>Таблица vpn_users соединена с intel связью типа «один-ко-многим» (внешний ключ id.orig_h ссылается на уникальное поле ip_addr). Эта связь обусловлена тем, что в трафике одного пользователя может быть зафиксировано множество сетевых соединений с обнаруженными индикаторами компрометации.</p></li>
 </ul>
-<p>Исходя из описаний связей и таблиц базы данных, сформирована общая схема (<a href="#fig-db-scheme" class="quarto-xref">рис.&nbsp;<span>3.13</span></a>).</p>
+<p>Исходя из описаний связей и таблиц базы данных, сформирована общая схема (<a href="#fig-db-scheme" class="quarto-xref">рисунок&nbsp;<span>3.13</span></a>).</p>
 <div id="fig-db-scheme" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-db-scheme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -733,7 +734,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Данный модуль разрабатываемой системы необходим для взаимодействия пользователя с удаленным сервером путем отправки запросов на строго определенные конечные точки (endpoint-ы), которые обеспечивают выполнение требуемых операций и предоставляют доступ к сведениям из базы данных.</p>
 <section id="настройка-node.js" class="level4" data-number="3.1.5.1">
 <h4 data-number="3.1.5.1" class="anchored" data-anchor-id="настройка-node.js"><span class="header-section-number">3.1.5.1</span> Настройка Node.js</h4>
-<p>Установка среды разработки Node.js осуществляется через репозиторий операционной системы Linux Ubuntu. Каждому экземпляру Node принадлежит собственная версия npm - это стандартный менеджер пакетов, который входит в состав экосистемы Node.js, благодаря ему появляется возможность установки дополнительных модулей, необходимых для проекта. Для проверки корректности загрузки и настройки инструментов в консоль выводятся их версии (<a href="#fig-node-npm-ver" class="quarto-xref">рис.&nbsp;<span>3.14</span></a>).</p>
+<p>Установка среды разработки Node.js осуществляется через репозиторий операционной системы Linux Ubuntu. Каждому экземпляру Node принадлежит собственная версия npm - это стандартный менеджер пакетов, который входит в состав экосистемы Node.js, благодаря ему появляется возможность установки дополнительных модулей, необходимых для проекта. Для проверки корректности загрузки и настройки инструментов в консоль выводятся их версии (<a href="#fig-node-npm-ver" class="quarto-xref">рисунок&nbsp;<span>3.14</span></a>).</p>
 <div id="fig-node-npm-ver" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-node-npm-ver-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -747,7 +748,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="файловая-организация-подсистемы-и-программная-реализация-модуля" class="level4" data-number="3.1.5.2">
 <h4 data-number="3.1.5.2" class="anchored" data-anchor-id="файловая-организация-подсистемы-и-программная-реализация-модуля"><span class="header-section-number">3.1.5.2</span> Файловая организация подсистемы и программная реализация модуля</h4>
-<p>Файловая структура проекта представлена следующими директориями и конфигурационными файлами (<a href="#fig-api-directory-struct" class="quarto-xref">рис.&nbsp;<span>3.15</span></a>):</p>
+<p>Файловая структура проекта представлена следующими директориями и конфигурационными файлами (<a href="#fig-api-directory-struct" class="quarto-xref">рисунок&nbsp;<span>3.15</span></a>):</p>
 <ul>
 <li><p>node_modules - директория, содержащая все установленные сторонние библиотеки и зависимости проекта, необходимые для корректного функционирования модуля;</p></li>
 <li><p>src - корневая папка исходного кода разрабатываемого серверного интерфейса. Директория разделена на подкаталоги:</p>
@@ -822,7 +823,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Процесс создания новой учетной записи начинается на стартовом экране приветствия, где для инициализации процедуры новому клиенту необходимо нажать на кнопку “Создать профиль”. На следующем экране пользователю предлагается ввести уникальный логин, который в дальнейшем будет использоваться для его идентификации и отображения в системе. После подтверждения имени клиента осуществляется переход к этапу формирования пароля. На форме ввода отображается перечень требований к вводимой строке. Как только пароль удовлетворяет всем условиям, пользователю разрешается перейти на следующий шаг. Далее клиенту предлагается определить свою роль в системе, выбрав между вариантами “Администратор” и “Узел”, после подтверждения система оповещает о возможности сохранения сгенерированного конфигурационного файла. При согласии открывается файловый менеджер мобильного устройства для выбора директории сохранения, после чего управление возвращается в приложение.</p>
 <p>Завершающим этапом регистрации является создание пин-кода для осуществления быстрого доступа к личному кабинету. После подтверждения введенного короткого пароля пользователь автоматически перенаправляется на главный экран личного кабинета, при этом в случае отсутствия накопленной статистики сетевого трафика выводится соответствующее информационное уведомление.</p>
 <p>Стоит обратить внимание на завершающий этап регистрации для учетной записи с ролью “Узел”. После перехода на главный экран личного кабинета такому пользователю предлагается ввести уникальный код клиента с правами “Администратор” для установления связи между профилями. До тех пор, пока пользователь с типом “Узел” не введет код привязки, а “Администратор” не подтвердит поступивший запрос на добавление, доступ к информации о сетевом трафике в интерфейсе отображаться не будет.</p>
-<p>На рисунке ниже показан пошаговый процесс регистрации пользователя (<a href="#fig-mp-reg" class="quarto-xref">рис.&nbsp;<span>3.16</span></a>).</p>
+<p>На рисунке ниже показан пошаговый процесс регистрации пользователя (<a href="#fig-mp-reg" class="quarto-xref">рисунок&nbsp;<span>3.16</span></a>).</p>
 <div id="fig-mp-reg" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-reg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -837,7 +838,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="вход-в-личный-кабинет" class="level4" data-number="3.1.6.2">
 <h4 data-number="3.1.6.2" class="anchored" data-anchor-id="вход-в-личный-кабинет"><span class="header-section-number">3.1.6.2</span> Вход в личный кабинет</h4>
 <p>Для пользователей, у которых уже создана учетная запись, в мобильном приложении предусмотрен сценарий авторизации по логину и паролю.</p>
-<p>Процесс начинается на стартовом экране, где пользователю необходимо нажать на кнопку “Войти”. После этого осуществляется переход на форму “Вход в личный кабинет”, содержащую поля для ввода логина и пароля. При успешном вводе учетных данных система перенаправляет клиента на этап настройки короткого кода для осуществления быстрого входа в личный кабинет при последующих попытках входа. После успешной установки пин-кода клиент попадает в личный кабинет (<a href="#fig-enter-mp-long" class="quarto-xref">рис.&nbsp;<span>3.17</span></a>).</p>
+<p>Процесс начинается на стартовом экране, где пользователю необходимо нажать на кнопку “Войти”. После этого осуществляется переход на форму “Вход в личный кабинет”, содержащую поля для ввода логина и пароля. При успешном вводе учетных данных система перенаправляет клиента на этап настройки короткого кода для осуществления быстрого входа в личный кабинет при последующих попытках входа. После успешной установки пин-кода клиент попадает в личный кабинет (<a href="#fig-enter-mp-long" class="quarto-xref">рисунок&nbsp;<span>3.17</span></a>).</p>
 <div id="fig-enter-mp-long" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-enter-mp-long-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -848,7 +849,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>После успешного прохождения первичной авторизации и настройки короткого кода при всех последующих запусках мобильного приложения процедура входа в личный кабинет упрощается. Вместо повторного ввода логина и пароля система автоматически перенаправляет пользователя на экран быстрой аутентификации, где для получения доступа к профилю необходимо ввести ранее заданный пин-код (<a href="#fig-enter-mp-short" class="quarto-xref">рис.&nbsp;<span>3.18</span></a>).</p>
+<p>После успешного прохождения первичной авторизации и настройки короткого кода при всех последующих запусках мобильного приложения процедура входа в личный кабинет упрощается. Вместо повторного ввода логина и пароля система автоматически перенаправляет пользователя на экран быстрой аутентификации, где для получения доступа к профилю необходимо ввести ранее заданный пин-код (<a href="#fig-enter-mp-short" class="quarto-xref">рисунок&nbsp;<span>3.18</span></a>).</p>
 <div id="fig-enter-mp-short" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-enter-mp-short-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -870,7 +871,7 @@ ul.task-list li input[type="checkbox"] {
 <li><p>Домены, которые посещал пользователь;</p></li>
 <li><p>Информация о наличии в трафике взаимодействия с объектами из черного списка.</p></li>
 </ul>
-<p>Благодаря графику входящего и исходящего трафика пользователь может визуально посмотреть на свою активность за определенный промежуток времени. У клиента имеется возможность настройки отображения графика по времени (час; 6 часов; 12 часов; день; неделя; месяц) и направлению (входящий; исходящий). Также на оси ординат отмечается максимальное значение трафика. При необходимости клиент может более детально посмотреть величину потока данных в конкретный период, для этого необходимо нажать и удерживать палец на графике (<a href="#fig-mp-graph" class="quarto-xref">рис.&nbsp;<span>3.19</span></a>).</p>
+<p>Благодаря графику входящего и исходящего трафика пользователь может визуально посмотреть на свою активность за определенный промежуток времени. У клиента имеется возможность настройки отображения графика по времени (час; 6 часов; 12 часов; день; неделя; месяц) и направлению (входящий; исходящий). Также на оси ординат отмечается максимальное значение трафика. При необходимости клиент может более детально посмотреть величину потока данных в конкретный период, для этого необходимо нажать и удерживать палец на графике (<a href="#fig-mp-graph" class="quarto-xref">рисунок&nbsp;<span>3.19</span></a>).</p>
 <div id="fig-mp-graph" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-graph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -881,7 +882,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Под графиком располагается секция с информацией о суммарном объеме входящего и исходящего трафика (<a href="#fig-mp-summarise-data" class="quarto-xref">рис.&nbsp;<span>3.20</span></a>).</p>
+<p>Под графиком располагается секция с информацией о суммарном объеме входящего и исходящего трафика (<a href="#fig-mp-summarise-data" class="quarto-xref">рисунок&nbsp;<span>3.20</span></a>).</p>
 <div id="fig-mp-summarise-data" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-summarise-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -892,7 +893,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Пользователь может получить информацию о странах, с которыми он взаимодействовал. Для наглядности страны представлены в виде флагов, напротив каждого из которых располагается числовое значение, описывающее количество взаимодействий с данным регионом. При необходимости клиент может переключить формат отображения стран с табличного на карту (<a href="#fig-mp-countries" class="quarto-xref">рис.&nbsp;<span>3.21</span></a>).</p>
+<p>Пользователь может получить информацию о странах, с которыми он взаимодействовал. Для наглядности страны представлены в виде флагов, напротив каждого из которых располагается числовое значение, описывающее количество взаимодействий с данным регионом. При необходимости клиент может переключить формат отображения стран с табличного на карту (<a href="#fig-mp-countries" class="quarto-xref">рисунок&nbsp;<span>3.21</span></a>).</p>
 <div id="fig-mp-countries" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-countries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -903,7 +904,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Клиенту предоставляются данные о 5 самых посещаемых доменах, с которыми происходило взаимодействие. Напротив каждого названия отображается числовое значение количества обращений (<a href="#fig-mp-sites" class="quarto-xref">рис.&nbsp;<span>3.22</span></a>).</p>
+<p>Клиенту предоставляются данные о 5 самых посещаемых доменах, с которыми происходило взаимодействие. Напротив каждого названия отображается числовое значение количества обращений (<a href="#fig-mp-sites" class="quarto-xref">рисунок&nbsp;<span>3.22</span></a>).</p>
 <div id="fig-mp-sites" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-sites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -914,7 +915,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Также стоит отметить наличие дополнительного функционала – если пользователь захочет применить другие фильтры для сетевого трафика, то он может нажать на специальную кнопку в правом нижнем углу экрана, ему не обязательно листать в самый верх (<a href="#fig-mp-filters" class="quarto-xref">рис.&nbsp;<span>3.23</span></a>).</p>
+<p>Также стоит отметить наличие дополнительного функционала – если пользователь захочет применить другие фильтры для сетевого трафика, то он может нажать на специальную кнопку в правом нижнем углу экрана, ему не обязательно листать в самый верх (<a href="#fig-mp-filters" class="quarto-xref">рисунок&nbsp;<span>3.23</span></a>).</p>
 <div id="fig-mp-filters" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-filters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -925,7 +926,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>При обнаружении в трафике стран или доменов из черного списка пользователя вверху экрана отображается информационное окно с соответствующим текстом (<a href="#fig-mp-notif-black-list" class="quarto-xref">рис.&nbsp;<span>3.24</span></a>).</p>
+<p>При обнаружении в трафике стран или доменов из черного списка пользователя вверху экрана отображается информационное окно с соответствующим текстом (<a href="#fig-mp-notif-black-list" class="quarto-xref">рисунок&nbsp;<span>3.24</span></a>).</p>
 <div id="fig-mp-notif-black-list" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-notif-black-list-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -936,7 +937,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>В соответствующей секции элемент из черного списка помечается красным цветом (<a href="#fig-mp-black-list-mention" class="quarto-xref">рис.&nbsp;<span>3.25</span></a>).</p>
+<p>В соответствующей секции элемент из черного списка помечается красным цветом (<a href="#fig-mp-black-list-mention" class="quarto-xref">рисунок&nbsp;<span>3.25</span></a>).</p>
 <div id="fig-mp-black-list-mention" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-black-list-mention-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -950,7 +951,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="экран-со-сведениями-учетной-записи" class="level4" data-number="3.1.6.4">
 <h4 data-number="3.1.6.4" class="anchored" data-anchor-id="экран-со-сведениями-учетной-записи"><span class="header-section-number">3.1.6.4</span> Экран со сведениями учетной записи</h4>
-<p>Для просмотра сведений об учетной записи необходимо воспользоваться кнопкой в верхнем левом углу экрана «Дашборды». После активации происходит переход на соответствующий экран, который содержит окно с данными о текущем клиенте: роль, IP-адрес в системе. Также существует возможность скачать на мобильное устройство VPN-конфигурацию, для этого необходимо нажать на кнопку «VPN-конфигурация», которая расположена в нижней части области (<a href="#fig-mp-watch-pers-info" class="quarto-xref">рис.&nbsp;<span>3.26</span></a>).</p>
+<p>Для просмотра сведений об учетной записи необходимо воспользоваться кнопкой в верхнем левом углу экрана «Дашборды». После активации происходит переход на соответствующий экран, который содержит окно с данными о текущем клиенте: роль, IP-адрес в системе. Также существует возможность скачать на мобильное устройство VPN-конфигурацию, для этого необходимо нажать на кнопку «VPN-конфигурация», которая расположена в нижней части области (<a href="#fig-mp-watch-pers-info" class="quarto-xref">рисунок&nbsp;<span>3.26</span></a>).</p>
 <div id="fig-mp-watch-pers-info" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-watch-pers-info-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -961,7 +962,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>При необходимости клиент может выйти из профиля - нажатием на соответствующую кнопку, которая расположена в верхнем правом углу экрана. После активации возникает информационное окно (<a href="#fig-mp-change-profile" class="quarto-xref">рис.&nbsp;<span>3.27</span></a>).</p>
+<p>При необходимости клиент может выйти из профиля - нажатием на соответствующую кнопку, которая расположена в верхнем правом углу экрана. После активации возникает информационное окно (<a href="#fig-mp-change-profile" class="quarto-xref">рисунок&nbsp;<span>3.27</span></a>).</p>
 <div id="fig-mp-change-profile" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-change-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -975,7 +976,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="просмотр-информации-о-сетевом-трафике-пользователя-с-ролью-узел" class="level4" data-number="3.1.6.5">
 <h4 data-number="3.1.6.5" class="anchored" data-anchor-id="просмотр-информации-о-сетевом-трафике-пользователя-с-ролью-узел"><span class="header-section-number">3.1.6.5</span> Просмотр информации о сетевом трафике пользователя с ролью “Узел”</h4>
-<p>После того как пользователь с ролью “Узел” зарегистрировался и отправил запрос на присоединение к клиенту “Администратор”, у второго отображается соответствующее сообщение о новом соединении (<a href="#fig-mp-new-node" class="quarto-xref">рис.&nbsp;<span>3.28</span></a>).</p>
+<p>После того как пользователь с ролью “Узел” зарегистрировался и отправил запрос на присоединение к клиенту “Администратор”, у второго отображается соответствующее сообщение о новом соединении (<a href="#fig-mp-new-node" class="quarto-xref">рисунок&nbsp;<span>3.28</span></a>).</p>
 <div id="fig-mp-new-node" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-new-node-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -986,7 +987,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>После принятия запроса клиент “Администратор” может просмотреть сетевую активность узла (<a href="#fig-watch-node-info" class="quarto-xref">рис.&nbsp;<span>3.29</span></a>).</p>
+<p>После принятия запроса клиент “Администратор” может просмотреть сетевую активность узла (<a href="#fig-watch-node-info" class="quarto-xref">рисунок&nbsp;<span>3.29</span></a>).</p>
 <div id="fig-watch-node-info" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-watch-node-info-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1003,7 +1004,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Раздел «Угрозы» предназначен для просмотра и анализа сведений о потенциально нежелательном сетевом трафике, зафиксированном за определенный временной интервал. В верхней части экрана реализован переключатель категорий событий, позволяющий раздельно просматривать сигнатурные и поведенческие инциденты. При отсутствии зафиксированных аномалий система информирует пользователя.</p>
 <p>При наличии событий данные структурируются в виде таблицы. Для удобной навигации реализован механизм пагинации: пользователь может гибко настраивать количество отображаемых записей на одной странице и перемещаться между страницами при помощи специальных кнопок навигации. Настройка временного диапазона выборки осуществляется через всплывающую панель фильтрации.</p>
 <p>Поскольку отображаемые в таблице сетевые термины, протоколы и сигнатуры могут вызывать затруднения, в интерфейс раздела интегрирован интеллектуальный помощник на базе большой языковой модели. При нажатии на соответствующую кнопку вызова ассистента, расположенную в правом нижнем углу над кнопкой фильтров, открывается интерактивная панель с поисковой строкой. Пользователь может задать вопрос и получить прямо в интерфейсе приложения пояснение.</p>
-<p>На рисунке ниже показан данный экран (<a href="#fig-mp-alerts" class="quarto-xref">рис.&nbsp;<span>3.30</span></a>).</p>
+<p>На рисунке ниже показан данный экран (<a href="#fig-mp-alerts" class="quarto-xref">рисунок&nbsp;<span>3.30</span></a>).</p>
 <div id="fig-mp-alerts" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-alerts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1020,7 +1021,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Для формирования черных списков стран и доменных имен в мобильном приложении реализован раздел «Ограничения», доступный пользователям с ролью «Администратор».</p>
 <p>Блокировка трафика по географическому признаку осуществляется с помощью выпадающего списка. При нажатии на данное поле раскрывается перечень регионов с отображением соответствующих государственных флагов. Выбор страны для занесения в черный список выполняется нажатием на нужную строку, после чего напротив нее появляется специальный маркер подтверждения, а в заголовке выпадающего списка динамически обновляется счетчик.</p>
 <p>Ниже на этом же экране располагается блок управления доменными ограничениями. Чтобы добавить ресурс в черный список, клиенту необходимо ввести доменное имя в текстовое поле и подтвердить ввод. Все добавленные записи отображаются в виде интерактивного списка под формой ввода. Для управления уже внесенными доменами предусмотрен жест сдвига элемента списка влево, который открывает панель дополнительных действий с двумя функциональными кнопками: редактирования доменного имени и его удаления из списка блокировки.</p>
-<p>Интерфейс страницы и сценарии взаимодействия с элементами управления представлены на рисунке ниже (<a href="#fig-mp-blaclist-screen" class="quarto-xref">рис.&nbsp;<span>3.31</span></a>).</p>
+<p>Интерфейс страницы и сценарии взаимодействия с элементами управления представлены на рисунке ниже (<a href="#fig-mp-blaclist-screen" class="quarto-xref">рисунок&nbsp;<span>3.31</span></a>).</p>
 <div id="fig-mp-blaclist-screen" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-blaclist-screen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1055,7 +1056,7 @@ ul.task-list li input[type="checkbox"] {
 <h4 data-number="3.2.1.1" class="anchored" data-anchor-id="подсистема-перехвата-и-анализа-трафика"><span class="header-section-number">3.2.1.1</span> Подсистема перехвата и анализа трафика</h4>
 <p>Для проверки корректности работы маршрутизации трафика и автоматического назначения IP-адресов был проведен тест подключения нового пользователя к виртуальной частной сети.</p>
 <p>На первом этапе было зафиксировано исходное состояние базы данных, в таблице vpn_users присутствовали две учетные записи. Далее была произведена регистрация нового пользователя с именем testUser; таким образом, в таблице vpn_users появилась новая запись, однако в поле ip_addr имеется значение NULL, так как данный клиент ни разу не подключался к серверу, используя выданную ему конфигурацию.</p>
-<p>После первого подключения клиента testUser к виртуальной частной сети система зафиксировала это событие. На рисунке ниже представлено содержимое лог-файла status-server.log, где видно, что клиенту testUser был успешно выделен IP-адрес 10.8.0.10 (<a href="#fig-test-status-server" class="quarto-xref">рис.&nbsp;<span>3.32</span></a>).</p>
+<p>После первого подключения клиента testUser к виртуальной частной сети система зафиксировала это событие. На рисунке ниже представлено содержимое лог-файла status-server.log, где видно, что клиенту testUser был успешно выделен IP-адрес 10.8.0.10 (<a href="#fig-test-status-server" class="quarto-xref">рисунок&nbsp;<span>3.32</span></a>).</p>
 <div id="fig-test-status-server" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-test-status-server-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1067,7 +1068,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <p>Скрипт, который отслеживает изменения в файле status-server.log, успешно обновил информацию в базе данных, в таблице vpn_users для пользователя testUser было автоматически заполнено поле ip_addr значением 10.8.0.10.</p>
-<p>На рисунке ниже показаны состояния таблицы vpn_users в ходе проведения тестирования подключения (<a href="#fig-test-vpn" class="quarto-xref">рис.&nbsp;<span>3.33</span></a>).</p>
+<p>На рисунке ниже показаны состояния таблицы vpn_users в ходе проведения тестирования подключения (<a href="#fig-test-vpn" class="quarto-xref">рисунок&nbsp;<span>3.33</span></a>).</p>
 <div id="fig-test-vpn" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-test-vpn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1079,7 +1080,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <p>Для проверки базового функционала инструмента Zeek и механизма автоматического экспорта генерируемых журналов событий в базу данных SQLite был проведен следующий тест.</p>
-<p>Была произведена проверка статуса работы анализатора сетевого трафика, на рисунке ниже показан результат работы команды zeekctl status, которая вернула статус running, что говорит о работе процесса (<a href="#fig-test-zeek-status" class="quarto-xref">рис.&nbsp;<span>3.34</span></a>).</p>
+<p>Была произведена проверка статуса работы анализатора сетевого трафика, на рисунке ниже показан результат работы команды zeekctl status, которая вернула статус running, что говорит о работе процесса (<a href="#fig-test-zeek-status" class="quarto-xref">рисунок&nbsp;<span>3.34</span></a>).</p>
 <div id="fig-test-zeek-status" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-test-zeek-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1090,7 +1091,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>От имени тестового пользователя с IP-адресом 10.8.0.10 были осуществлены подключения к различным интернет-источникам, в результате в базе данных были добавлены соответствующие данные из журналов событий conn.log, dns.log, ssl.log в одноименные таблицы базы. На рисунке ниже показано содержимое этих таблиц после активности пользователя (<a href="#fig-test-conn-dns-ssl" class="quarto-xref">рис.&nbsp;<span>3.35</span></a>).</p>
+<p>От имени тестового пользователя с IP-адресом 10.8.0.10 были осуществлены подключения к различным интернет-источникам, в результате в базе данных были добавлены соответствующие данные из журналов событий conn.log, dns.log, ssl.log в одноименные таблицы базы. На рисунке ниже показано содержимое этих таблиц после активности пользователя (<a href="#fig-test-conn-dns-ssl" class="quarto-xref">рисунок&nbsp;<span>3.35</span></a>).</p>
 <div id="fig-test-conn-dns-ssl" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-test-conn-dns-ssl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1106,7 +1107,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="подсистема-клиент-серверного-взаимодействия" class="level4" data-number="3.2.1.2">
 <h4 data-number="3.2.1.2" class="anchored" data-anchor-id="подсистема-клиент-серверного-взаимодействия"><span class="header-section-number">3.2.1.2</span> Подсистема клиент-серверного взаимодействия</h4>
-<p>Тестирование разработанного интерфейса взаимодействия клиента с сервером проводилось с использованием инструмента Postman (<a href="#fig-test-api-postman" class="quarto-xref">рис.&nbsp;<span>3.36</span></a>).</p>
+<p>Тестирование разработанного интерфейса взаимодействия клиента с сервером проводилось с использованием инструмента Postman (<a href="#fig-test-api-postman" class="quarto-xref">рисунок&nbsp;<span>3.36</span></a>).</p>
 <div id="fig-test-api-postman" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-test-api-postman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1260,7 +1261,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="подсистема-поведенческого-профилирования" class="level4" data-number="3.2.1.3">
 <h4 data-number="3.2.1.3" class="anchored" data-anchor-id="подсистема-поведенческого-профилирования"><span class="header-section-number">3.2.1.3</span> Подсистема поведенческого профилирования</h4>
 <p>Для проверки работоспособности модуля поведенческого профилирования было проведено тестирование всех его компонентов.</p>
-<p>Было проведено тестирование работы подсистемы сбора статистики (скрипт collector.py). В результате проведения работы было подтверждено, что система корректно формирует окна размером в 6 часов и вычисляет базовые показатели трафика. Агрегированные данные успешно сохраняются в таблицу базы данных user_window_stats. На рисунке ниже показано наполнение таблицы.</p>
+<p>Было проведено тестирование работы подсистемы сбора статистики (скрипт collector.py). В результате проведения работы было подтверждено, что система корректно формирует окна размером в 6 часов и вычисляет базовые показатели трафика. Агрегированные данные успешно сохраняются в таблицу базы данных user_window_stats. На рисунке ниже показано наполнение таблицы (<a href="#fig-mp-test-collector" class="quarto-xref">рисунок&nbsp;<span>3.37</span></a>).</p>
 <div id="fig-mp-test-collector" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-test-collector-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1271,7 +1272,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Было выполнено тестирование процесса обучения модели пользователя (скрипт trainer.py). Проверка файловой системы сервера показала, что обученная модель сохранилась, а путь к сохраненному файлу автоматически добавился в таблицу model_metadata. На рисунке ниже показан файл созданной модели и содержимое таблицы.</p>
+<p>Было выполнено тестирование процесса обучения модели пользователя (скрипт trainer.py). Проверка файловой системы сервера показала, что обученная модель сохранилась, а путь к сохраненному файлу автоматически добавился в таблицу model_metadata. На рисунке ниже показан файл созданной модели и содержимое таблицы (<a href="#fig-mp-test-ml-model" class="quarto-xref">рисунок&nbsp;<span>3.38</span></a>).</p>
 <div id="fig-mp-test-ml-model" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-test-ml-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1282,7 +1283,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Была проверена работа скрипта checker.py, который отвечает за мониторинг в реальном времени. Каждые 5 минут он собирает текущие данные о сетевой активности, подготавливает их и передает в обученную модель для проверки. В ходе тестирования была сымитирована необычная активность пользователя. Алгоритм успешно распознал ее как подозрительную, после чего автоматически внес запись об инциденте в таблицу behavioral_alerts базы данных, на рисунке ниже показано ее наполнение.</p>
+<p>Была проверена работа скрипта checker.py, который отвечает за мониторинг в реальном времени. Каждые 5 минут он собирает текущие данные о сетевой активности, подготавливает их и передает в обученную модель для проверки. В ходе тестирования была сымитирована необычная активность пользователя. Алгоритм успешно распознал ее как подозрительную, после чего автоматически внес запись об инциденте в таблицу behavioral_alerts базы данных, на рисунке ниже показано ее наполнение (<a href="#fig-mp-test-checker" class="quarto-xref">рисунок&nbsp;<span>3.39</span></a>).</p>
 <div id="fig-mp-test-checker" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-test-checker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1335,7 +1336,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="комплексная-проверка" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="комплексная-проверка"><span class="header-section-number">3.2.2</span> Комплексная проверка</h3>
 <p>Целью комплексного тестирования является подтверждение работы многоуровневой системы защиты в условиях реальной эксплуатации.</p>
-<p>Для проведения проверки используется учетная запись тестового пользователя с ролью “Администратор”, так как она предоставляет права на формирование/редактирование черных списков стран/доменов. На рисунке ниже показана информация о данном клиенте из таблицы vpn_users.</p>
+<p>Для проведения проверки используется учетная запись тестового пользователя с ролью “Администратор”, так как она предоставляет права на формирование/редактирование черных списков стран/доменов. На рисунке ниже показана информация о данном клиенте из таблицы vpn_users (<a href="#fig-test-user-info" class="quarto-xref">рисунок&nbsp;<span>3.40</span></a>).</p>
 <div id="fig-test-user-info" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-test-user-info-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1346,7 +1347,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>На момент начала тестирования в базе данных имеются сведения о месячной сетевой активности пользователя ustinov, которые расположены в таблице user_window_stats. Его поведение характеризуется активной работой с понедельника по пятницу (в таблице user_window_stats в колонке weekday преобладают значения от 0 до 4), время работы преимущественно в утренние и дневные часы (это подтверждают данные из колонки slot, большое количество значений 1 и 2). На основе собранных данных была обучена поведенческая модель. На рисунке ниже показаны данные из таблицы user_window_stats и информация об обученной модели из model_metadata.</p>
+<p>На момент начала тестирования в базе данных имеются сведения о месячной сетевой активности пользователя ustinov, которые расположены в таблице user_window_stats. Его поведение характеризуется активной работой с понедельника по пятницу (в таблице user_window_stats в колонке weekday преобладают значения от 0 до 4), время работы преимущественно в утренние и дневные часы (это подтверждают данные из колонки slot, большое количество значений 1 и 2). На основе собранных данных была обучена поведенческая модель. На рисунке ниже показаны данные из таблицы user_window_stats и информация об обученной модели из model_metadata (<a href="#fig-model-learn-info" class="quarto-xref">рисунок&nbsp;<span>3.41</span></a>).</p>
 <div id="fig-model-learn-info" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-model-learn-info-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1357,7 +1358,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>За тестового пользователя был осуществлен вход в его личный кабинет с помощью логина и пароля. На экране “Дашборды” корректно отображается статистика сетевой активности (<a href="#fig-mp-test-dasboards" class="quarto-xref">рис.&nbsp;<span>3.42</span></a>).</p>
+<p>За тестового пользователя был осуществлен вход в его личный кабинет с помощью логина и пароля. На экране “Дашборды” корректно отображается статистика сетевой активности (<a href="#fig-mp-test-dasboards" class="quarto-xref">рисунок&nbsp;<span>3.42</span></a>).</p>
 <div id="fig-mp-test-dasboards" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-test-dasboards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1368,7 +1369,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>Для проверки корректности работы модуля поведенческого профилирования была сымитирована сетевая активность тестового пользователя в нерабочее время - в вечерние и ночные часы. В результате работы в разделе “Угрозы” отобразились инциденты, выявленные сигнатурным и поведенческим анализом. На вкладке “Сигнатурные” представлены события, зарегистрированные расширением zeek-intelligence-feeds. В свою очередь, в категории “Поведенческие” зафиксированы аномалии, обнаруженные модулем поведенческого профилирования (<a href="#fig-mp-test-alerts" class="quarto-xref">рис.&nbsp;<span>3.43</span></a>).</p>
+<p>Для проверки корректности работы модуля поведенческого профилирования была сымитирована сетевая активность тестового пользователя в нерабочее время - в вечерние и ночные часы. В результате работы в разделе “Угрозы” отобразились инциденты, выявленные сигнатурным и поведенческим анализом. На вкладке “Сигнатурные” представлены события, зарегистрированные расширением zeek-intelligence-feeds. В свою очередь, в категории “Поведенческие” зафиксированы аномалии, обнаруженные модулем поведенческого профилирования (<a href="#fig-mp-test-alerts" class="quarto-xref">рисунок&nbsp;<span>3.43</span></a>).</p>
 <div id="fig-mp-test-alerts" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-test-alerts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1379,7 +1380,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>В разделе “Ограничения” в черные списки были добавлены страны Великобритания и Франция, а также домены apple.com и yandex.ru (<a href="#fig-mp-test-black-lists" class="quarto-xref">рис.&nbsp;<span>3.44</span></a>).</p>
+<p>В разделе “Ограничения” в черные списки были добавлены страны Великобритания и Франция, а также домены apple.com и yandex.ru (<a href="#fig-mp-test-black-lists" class="quarto-xref">рисунок&nbsp;<span>3.44</span></a>).</p>
 <div id="fig-mp-test-black-lists" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-test-black-lists-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1390,7 +1391,7 @@ ul.task-list li input[type="checkbox"] {
 </figcaption>
 </figure>
 </div>
-<p>После сохранения правил на экране “Дашборды” отобразились уведомления об обнаружении в трафике стран и сайтов из черного списка. В свою очередь, в секции “Страны взаимодействия” выделились соответствующие страны, а в перечне “Сайты взаимодействия” - обращения к указанным доменам (<a href="#fig-mp-test-blacklist-alert" class="quarto-xref">рис.&nbsp;<span>3.45</span></a>).</p>
+<p>После сохранения правил на экране “Дашборды” отобразились уведомления об обнаружении в трафике стран и сайтов из черного списка. В свою очередь, в секции “Страны взаимодействия” выделились соответствующие страны, а в перечне “Сайты взаимодействия” - обращения к указанным доменам (<a href="#fig-mp-test-blacklist-alert" class="quarto-xref">рисунок&nbsp;<span>3.45</span></a>).</p>
 <div id="fig-mp-test-blacklist-alert" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mp-test-blacklist-alert-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
