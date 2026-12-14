@@ -18,6 +18,9 @@ book:
     - references/references.qmd
   appendices:
     - chapters/chapter3/appendices/appendix_listings.qmd
+    - chapters/chapter3/appendices/appendix_database.qmd
+    - chapters/chapter3/appendices/appendix_scripts.qmd
+    - chapters/chapter3/appendices/appendix_endpoints.qmd
     
 mainfont: "Times New Roman"
 
@@ -25,8 +28,8 @@ crossref:
   fig-title: "Рисунок"
   fig-prefix: "рисунок"
   tbl-title: "Таблица"
-  tbl-prefix: "табл."
-  sec-prefix: "Приложение"
+  tbl-prefix: "таблице"
+  sec-prefix: "подраздел"
   title-delim: "\u00a0–"
   eq-prefix: ""
 

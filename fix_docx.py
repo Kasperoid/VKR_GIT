@@ -3,7 +3,10 @@ import glob
 import os
 import re
 import sys
+import subprocess
 from docx import Document
+from docx.enum.style import WD_STYLE_TYPE
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
@@ -12,21 +15,26 @@ from docx.text.paragraph import Paragraph
 from docx.text.run import Run
 
 # Основные настраиваемые параметры
-FIGURE_SPACE_PT = 21  # 1 пустая строка (14 пт × 1,5)
 FIRST_LINE_DXA = str(int(round(1.25 * 566.929)))  # 709 dxa = 1,25 см
-TABLE_DASH = "-"  # среднее тире (замените на "-", если нужен обычный дефис)
+FIGURE_SPACE_PT = 6
+TEXT_LINE_SPACING = 1.5
+TABLE_DASH = "–"
 
 # Ширины столбцов в % (сумма = 100) для таблиц, которые Pandoc сжимает слишком узко
 CUSTOM_TABLE_WIDTHS = {
     "1.1": [20, 18, 32, 30],
-    "3.1": [20, 18, 38, 24],
-    "3.2": [22, 20, 36, 22]
+    "В.1": [15, 15, 40, 30],
+    "Г.1": [22, 20, 36, 22]
 }
 
 # Номера таблиц и индексы строк (1 = первая строка данных после шапки),
 # перед которыми нужно разорвать таблицу при сборке Quarto и вставить «Продолжение таблицы X.Y».
-# Пример: {"1.1": [4], "3.2": [11]}
-TABLE_SPLIT_ROWS = {"3.1": [2, 5], "3.2": [3, 14]}
+# Пример: {"1.1": [4], "Г.1": [11]}
+TABLE_SPLIT_ROWS = {
+    "Б.3": [2], "Б.6": [3], "Б.7": [2], "Б.9": [2],
+    "Б.10": [2], "Б.11": [10], "Б.13": [3],
+    "В.1": [4], "Г.1": [9, 15],
+}
 
 MATH_NS = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 FORMULA_NUMBER_RE = re.compile(r"\s{2,}(\((?:[A-Za-zА-Яа-яЁё]\.)?\d+(?:\.\d+)*\))\s*$")
@@ -61,9 +69,9 @@ HEADING_STYLE_RE = re.compile(r"(?:FrontMatter )?(?:Heading|Заголовок)\
 CHAPTER_NUM_RE = re.compile(r"^\s*(?:ГЛАВА\s+)?(\d+)\.?\s+", re.IGNORECASE)
 APP_H1_RE = re.compile(r"^\s*(?:Appendix|Приложение)\s+[AА]\s*[—–\-.:]?\s*(.+)$", re.IGNORECASE)
 APP_H2_RE = re.compile(r"^\s*[AА]\.(\d+)\.?\s+(.+)$")
-APP_REF_RE = re.compile(r"(?:раздел|section|приложение|appendix)([\s\u00a0]+)[AА]\.(\d+)", re.IGNORECASE)
+APP_REF_RE = re.compile(r"(?:подраздел|раздел|section|приложение|appendix)([\s\u00a0]+)[AА]\.(\d+)", re.IGNORECASE)
 CONCLUSION_HEADING_RE = re.compile(
-    r"^\s*Вывод(?:ы)?\s+по\s+(?:параграфу|разделу|главе|\S+\s+главе)\b",
+    r"^\s*Вывод(?:ы)?\s+по\s+(?:подразделу|разделу|главе|\S+\s+главе)\b",
     re.IGNORECASE,
 )
 
@@ -171,7 +179,7 @@ def normalize_figure_caption_text(p_el):
     if not m:
         return
     prefix, num, title = m.group(1).strip(), m.group(2), m.group(3).strip()
-    t_els[0].text = f"{prefix}\u00a0{num} \u2013 {title}"
+    t_els[0].text = f"{prefix} {num} \u2013 {title}"
     t_els[0].set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
     for extra in t_els[1:]:
         extra.text = ""
@@ -379,40 +387,48 @@ def apply_black_borders(tbl_el):
         if row_idx == 0 and trPr.find(qn("w:tblHeader")) is None:
             trPr.append(OxmlElement("w:tblHeader"))
 
-        for p_el in tr.iter(qn("w:p")):
-            pPr = p_el.find(qn("w:pPr"))
-            is_list = pPr is not None and pPr.find(qn("w:numPr")) is not None
-            pw = Paragraph(p_el, None)
-            
-            for r_el in p_el.iter(qn("w:r")):
-                Run(r_el, pw).font.size = Pt(10)
+        for cell in tr.findall(qn("w:tc")):
+            cell.get_or_add_tcPr().vAlign_val = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            value = "".join(t.text or "" for t in cell.iter(qn("w:t"))).strip()
+            # Числа с разрядами, дробями и арифметические расчёты без текста.
+            numeric = re.fullmatch(r"[+−-]?\d[\d\s.,%+−*/×·=()\-]*", value)
+            if (row_idx == 0 or numeric or re.fullmatch(r"1\s*:\s*[МM]", value)
+                    or next(cell.iter(qn("m:oMath")), None) is not None):
+                alignment = WD_ALIGN_PARAGRAPH.CENTER
+            else:
+                alignment = WD_ALIGN_PARAGRAPH.LEFT
 
-            if not is_list:
+            for p_el in cell.findall(qn("w:p")):
+                # Quarto может записать несколько w:jc, а python-docx меняет только первый.
+                properties = p_el.get_or_add_pPr()
+                for old_alignment in properties.findall(qn("w:jc")):
+                    properties.remove(old_alignment)
+                pw = Paragraph(p_el, None)
+                pw.alignment = alignment
                 pw.paragraph_format.first_line_indent = Cm(0)
                 pw.paragraph_format.left_indent = Cm(0)
                 pw.paragraph_format.right_indent = Cm(0)
-
-            # Шапка таблицы: по центру и полужирный шрифт
-            if row_idx == 0:
-                pw.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                for run in pw.runs:
-                    run.bold = True
+                for r_el in p_el.iter(qn("w:r")):
+                    run = Run(r_el, pw)
+                    run.font.size = Pt(12)
+                    if row_idx == 0:
+                        run.bold = False
 
 
 def style_continuation_paragraph(p_el, num_str):
     t_els = list(p_el.iter(qn("w:t")))
     if t_els:
-        t_els[0].text = f"Продолжение таблицы\u00a0{num_str}"
+        t_els[0].text = f"Продолжение таблицы {num_str}"
         t_els[0].set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
         for extra in t_els[1:]:
             extra.text = ""
     pw = Paragraph(p_el, None)
     pw.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    pw.paragraph_format.first_line_indent = Cm(1.25)
+    pw.paragraph_format.first_line_indent = Cm(0)
     pw.paragraph_format.left_indent = Cm(0)
     pw.paragraph_format.right_indent = Cm(0)
-    pw.paragraph_format.line_spacing = 1.5
-    pw.paragraph_format.space_before = Pt(0)
+    pw.paragraph_format.line_spacing = 1
+    pw.paragraph_format.space_before = Pt(6)
     pw.paragraph_format.keep_with_next = True
     pw.paragraph_format.page_break_before = True
 
@@ -512,10 +528,11 @@ def fix_tables(doc, style_map):
         if st.name and st.name.lower() in TABLE_CAPTION_STYLES and hasattr(st, "paragraph_format"):
             pf = st.paragraph_format
             pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            pf.first_line_indent = Cm(1.25)
+            pf.first_line_indent = Cm(0)
             pf.left_indent = Cm(0)
             pf.right_indent = Cm(0)
-            pf.line_spacing = 1.5
+            pf.line_spacing = 1
+            pf.space_before = pf.space_after = Pt(6)
             pf.keep_with_next = True
 
     sec = doc.sections[0]
@@ -563,7 +580,9 @@ def fix_tables(doc, style_map):
                 table_num_in_chapter += 1
                 num_str = f"{current_chapter}.{table_num_in_chapter}" if current_chapter > 0 else str(global_table_num)
 
-                if prev_el is not None and prev_el.tag == qn("w:p") and is_table_caption_p(prev_el, style_map):
+                if prev_el is not None and prev_el.tag == qn("w:p") and (
+                    is_table_caption_p(prev_el, style_map) or TABLE_CAPTION_PREFIX_RE.match(prev_txt)
+                ):
                     t_els = list(prev_el.iter(qn("w:t")))
                     full_text = "".join(t.text or "" for t in t_els).strip()
                     if t_els and full_text:
@@ -572,19 +591,27 @@ def fix_tables(doc, style_map):
                             num_str, title = m.group(1), m.group(2).strip()
                         else:
                             title = full_text
-                        t_els[0].text = f"Таблица\u00a0{num_str} {TABLE_DASH} {title}"
+                        t_els[0].text = f"Таблица {num_str} {TABLE_DASH} {title}"
                         t_els[0].set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
                         for extra in t_els[1:]:
                             extra.text = ""
 
                     reset_pPr_keeping_style(prev_el)
-                    pw = Paragraph(prev_el, None)
+                    pw = Paragraph(prev_el, doc)
+                    pw.style = doc.styles["Table Caption"]
                     pw.alignment = WD_ALIGN_PARAGRAPH.LEFT
-                    pw.paragraph_format.first_line_indent = Cm(1.25)
+                    pw.paragraph_format.first_line_indent = Cm(0)
                     pw.paragraph_format.left_indent = Cm(0)
                     pw.paragraph_format.right_indent = Cm(0)
-                    pw.paragraph_format.line_spacing = 1.5
+                    pw.paragraph_format.line_spacing = 1
                     pw.paragraph_format.keep_with_next = True
+
+            if num_str.startswith("Б."):
+                for cell_p in ch.iter(qn("w:p")):
+                    fmt = Paragraph(cell_p, None).paragraph_format
+                    fmt.line_spacing = 1
+                    fmt.space_before = Pt(0.5)
+                    fmt.space_after = Pt(0.5)
 
             last_num_str = num_str
 
@@ -597,7 +624,7 @@ def fix_tables(doc, style_map):
             last_tbl, split_cnt = split_table_if_needed(doc, ch, num_str, is_continuation)
             tables_split += split_cnt
 
-            # Отступ в 1 абзац после таблицы (вешаем space_before на абзац после последней части таблицы)
+            # Интервал после таблицы (вешаем space_before на абзац после последней части таблицы)
             next_el = last_tbl.getnext()
             while next_el is not None and next_el.tag in (qn("w:bookmarkStart"), qn("w:bookmarkEnd")):
                 next_el = next_el.getnext()
@@ -605,9 +632,7 @@ def fix_tables(doc, style_map):
                 next_sid, _ = get_p_style(next_el, style_map)
                 if next_sid not in h1_ids and not TABLE_CONTINUATION_RE.match(get_p_text(next_el)):
                     next_pw = Paragraph(next_el, None)
-                    target = Pt(FIGURE_SPACE_PT)
-                    if next_pw.paragraph_format.space_before is None or next_pw.paragraph_format.space_before < target:
-                        next_pw.paragraph_format.space_before = target
+                    next_pw.paragraph_format.space_before = Pt(FIGURE_SPACE_PT)
 
     return tables_fixed, tables_split
 
@@ -647,6 +672,7 @@ def fix_formulas(doc):
         fmt.first_line_indent = Cm(0)
         fmt.left_indent = Cm(0)
         fmt.right_indent = Cm(0)
+
         fmt.space_before = Pt(FIGURE_SPACE_PT)
         fmt.space_after = Pt(FIGURE_SPACE_PT)
 
@@ -661,6 +687,7 @@ def fix_formulas(doc):
         if number is None:
             continue
 
+        fmt.keep_with_next = True
         section = doc.sections[0]
         text_width = section.page_width - section.left_margin - section.right_margin
         paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
@@ -677,33 +704,127 @@ def fix_formulas(doc):
         p_el.remove(display)
 
 
-def format_chapter_headings(doc):
-    h1_ids = get_style_ids_by_name(doc, "heading 1") | {"Heading1", "1"}
-    for paragraph in doc.paragraphs:
-        if paragraph.style.style_id not in h1_ids:
+def format_body_spacing(doc):
+    # Только текстовые абзацы вне таблиц и автоматического оглавления.
+    for p in doc.paragraphs:
+        if p.style.name not in {"Normal", "Body Text", "First Paragraph", "Compact"}:
             continue
-
-        text = get_p_text(paragraph._p)
-        number = CHAPTER_NUM_RE.match(text)
-        if number is None or number.end() == len(text):
+        if has_image(p._p) or is_display_formula_p(p._p):
             continue
+        if get_p_text(p._p).strip():
+            p.paragraph_format.line_spacing = TEXT_LINE_SPACING
 
-        prefix = f"{number.group(1)} "
-        if text[:number.end()] != prefix:
-            remaining = number.end()
-            for node in paragraph._p.iter(qn("w:t")):
-                if not node.text:
-                    continue
-                value = node.text
-                node.text = prefix + value[remaining:]
-                prefix = ""
-                remaining -= len(value)
-                if remaining <= 0:
+
+def format_headings(doc):
+    # Содержание находится в w:sdt и не попадает в doc.paragraphs.
+    for el in doc.element.body.xpath("./w:p | ./w:sdt//w:p"):
+        p = Paragraph(el, doc)
+        text = get_p_text(el).strip()
+        style = p.style.name or ""
+        heading = HEADING_STYLE_RE.fullmatch(style)
+        toc = text.casefold() == "содержание"
+        if not heading and not toc:
+            continue
+        fmt = p.paragraph_format
+        fmt.space_before = fmt.space_after = Pt(6)
+        fmt.line_spacing = TEXT_LINE_SPACING
+        fmt.left_indent = Pt(0)
+        fmt.first_line_indent = Cm(1.25)
+        if style.endswith("1") and CHAPTER_NUM_RE.match(text):
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        # Вставляем точку в конец номера, сохраняя закладки и форматирование.
+        number = re.match(r"^(\d+(?:\.\d+)*)\s", get_p_text(el))
+        if number:
+            offset = len(number[1])
+            for node in el.iter(qn("w:t")):
+                value = node.text or ""
+                if offset <= len(value):
+                    node.text = value[:offset] + "." + value[offset:]
                     break
+                offset -= len(value)
 
-        paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
-        paragraph.paragraph_format.first_line_indent = Cm(1.25)
-        paragraph.paragraph_format.left_indent = Cm(0)
+
+def caption_widths(captions):
+    # Тот же R, что строит графики. Размеры в пунктах при кегле 12.
+    if not captions:
+        return []
+    script = """
+    if (capabilities("aqua")) quartz(type="pdf", file=tempfile(), pointsize=12) else
+      cairo_pdf(tempfile(), pointsize=12)
+    labels <- readLines(file("stdin", encoding="UTF-8"), warn=FALSE)
+    widths <- strwidth(labels, family="Times New Roman", units="inches") * 72
+    writeLines(sprintf("%.4f", widths))
+    """
+    labels = [" ".join(get_p_text(p).split()) for p in captions]
+    result = subprocess.run(["Rscript", "--vanilla", "-e", script],
+                            input="\n".join(labels) + "\n", encoding="utf-8",
+                            stdout=subprocess.PIPE, check=True)
+    widths = [float(w) for w in result.stdout.splitlines()]
+    if len(widths) != len(labels):
+        raise ValueError("Не удалось измерить все подписи рисунков")
+    return widths
+
+
+def format_caption_sizes(doc, style_map):
+    sec = doc.sections[0]
+    available = Emu(sec.page_width - sec.left_margin - sec.right_margin).pt
+    figures = []
+    for el in doc.element.body.findall(qn("w:p")):
+        text = get_p_text(el).strip()
+        if FIG_CAP_NORM_RE.match(text):
+            figures.append(el)
+        elif (is_table_caption_p(el, style_map) or TABLE_CONTINUATION_RE.match(text)
+              or TABLE_CAPTION_PREFIX_RE.match(text)):
+            fmt = Paragraph(el, doc).paragraph_format
+            fmt.space_before = fmt.space_after = Pt(6)
+        else:
+            continue
+        for run in el.iter(qn("w:r")):
+            font = Run(run, None).font
+            font.name = "Times New Roman"
+            font.size = Pt(12)
+    for el, width in zip(figures, caption_widths(figures)):
+        fmt = Paragraph(el, doc).paragraph_format
+        fmt.keep_together = True
+        fmt.space_after = Pt(6)
+        fmt.line_spacing = 1.0 if width > available or el.xpath(".//w:br") else 1.5
+
+
+def format_listings(doc):
+    for style in doc.styles:
+        if style.style_id.lower() in CODE_P_STYLES | CODE_R_STYLES:
+            style.font.size = Pt(12)
+            complex_size = style.element.find("w:rPr/w:szCs", style.element.nsmap)
+            if complex_size is not None:
+                complex_size.set(qn("w:val"), "24")
+            if style.style_id.lower() in CODE_P_STYLES:
+                style.paragraph_format.line_spacing = 1.5
+
+    # Прямой размер перекрывает VerbatimChar только внутри листингов приложения А.
+    in_listing_appendix = False
+    for paragraph in doc.paragraphs:
+        if paragraph.style.name == "Heading 1":
+            in_listing_appendix = bool(re.match(r"^ПРИЛОЖЕНИЕ [АA]\b", paragraph.text))
+        elif in_listing_appendix and paragraph.style.style_id.lower() in CODE_P_STYLES:
+            for run in paragraph.runs:
+                run.font.size = Pt(10)
+
+
+def abbreviate_repeated_types(doc):
+    # ГОСТ 7.32–2017, п. 6.6.7. Идентификаторы и обозначения не сокращаем.
+    for table in doc.tables:
+        if len(table.columns) != 3 or table.cell(0, 1).text != "Тип данных и ограничение":
+            continue
+        previous = None
+        repeated = False
+        for cell in table.columns[1].cells[1:]:
+            value = cell.text
+            if value and value == previous:
+                paragraph = cell.paragraphs[0]
+                paragraph.text = "То же" if " " in value and not repeated else '"'
+                paragraph.runs[0].font.size = Pt(12)
+            repeated = value == previous
+            previous = value
 
 
 def format_appendices(doc):
@@ -723,29 +844,35 @@ def format_appendices(doc):
             continue
         full_text = "".join(t.text or "" for t in t_els)
 
-        # 1. Заголовок 1-го уровня: убираем "Appendix A — ", оставляем только название
+        # Quarto нумерует приложение с листингами, остальные имеют явные обозначения.
         if sid in h1_ids:
-            m = APP_H1_RE.match(full_text)
-            if m:
-                t_els[0].text = m.group(1).strip()
-                for extra in t_els[1:]:
-                    extra.text = ""
+            listing = APP_H1_RE.match(full_text)
+            if listing:
+                full_text = "ПРИЛОЖЕНИЕ А – " + listing[1].strip().capitalize()
+            heading = re.fullmatch(r"(ПРИЛОЖЕНИЕ [АБВГ]) [—–] (.+)", full_text)
+            if heading:
+                paragraph = Paragraph(p_el, doc)
+                paragraph.text = heading[1] + "\n" + heading[2]
+                paragraph.runs[0].bold = True
+                paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                paragraph.paragraph_format.first_line_indent = Cm(0)
+                paragraph.paragraph_format.page_break_before = True
+                paragraph.paragraph_format.keep_with_next = True
                 continue
-
         # 2. Заголовки 2-го уровня: "A.1 Название" -> "Приложение А.1 — Название"
         if sid in h2_ids:
             m = APP_H2_RE.match(full_text)
             if m:
                 num, title = m.group(1), m.group(2).strip()
-                t_els[0].text = f"Приложение А.{num} - {title}"
+                t_els[0].text = f"Приложение А.{num} – {title}"
                 for extra in t_els[1:]:
                     extra.text = ""
                 continue
 
-        # 3. Перекрестные ссылки в тексте и таблицах: "Приложение A.1" -> "Приложение А.1"
+        # Ссылки на подразделы приложения А, включая ячейки таблиц.
         for t in t_els:
             if t.text and ("A." in t.text or "А." in t.text):
-                t.text = APP_REF_RE.sub(lambda m: f"Приложение{m.group(1)}А.{m.group(2)}", t.text)
+                t.text = APP_REF_RE.sub(lambda m: f"подраздел{m.group(1)}А.{m.group(2)}", t.text)
 
 
 def fix_abstract_keywords(doc):
@@ -801,8 +928,9 @@ def fix_conclusions(doc):
         txt = get_p_text(p_el).strip()
         if CONCLUSION_HEADING_RE.match(txt) and len(txt) < 80:
             pw = Paragraph(p_el, None)
-            if pw.paragraph_format.space_before is None or pw.paragraph_format.space_before < target:
-                pw.paragraph_format.space_before = target
+            pw.paragraph_format.space_before = pw.paragraph_format.space_after = target
+            pw.paragraph_format.line_spacing = TEXT_LINE_SPACING
+            pw.paragraph_format.first_line_indent = Cm(1.25)
             pw.paragraph_format.keep_with_next = True
 
 
@@ -913,7 +1041,7 @@ def collect_target_docx_files():
         candidates.append(p)
         candidates.append(os.path.join(out_dir, p))
 
-    for folder in {out_dir, "_book"}:
+    for folder in ([] if candidates else [out_dir]):
         if folder and os.path.isdir(folder):
             candidates.extend(glob.glob(os.path.join(folder, "**", "*.docx"), recursive=True))
 
@@ -955,7 +1083,6 @@ def fix_toc_position(doc):
                 # Сохраняем вид заголовка, но убираем его стиль из оглавления.
                 name = "FrontMatter " + pw.style.name
                 if name not in doc.styles:
-                    from docx.enum.style import WD_STYLE_TYPE
                     st = doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
                     st.base_style = pw.style
                     outline = OxmlElement("w:outlineLvl")
@@ -1007,7 +1134,7 @@ def fix_docx(path):
             st.paragraph_format.left_indent = Cm(0)
             st.paragraph_format.right_indent = Cm(0)
 
-    # 1. Разворачиваем 1-колоночные таблицы-обертки рисунков Quarto в обычные абзацы
+    # 1. Разворачиваем 1-колоночные обёртки Quarto, сохраняя вложенные таблицы с перекрёстными ссылками
     for tbl_el in list(body.findall(qn("w:tbl"))):
         rows = tbl_el.findall(qn("w:tr"))
         if not rows:
@@ -1022,7 +1149,10 @@ def fix_docx(path):
             for r in rows:
                 for tc in r.findall(qn("w:tc")):
                     for child in list(tc):
-                        if child.tag in (qn("w:p"), qn("w:bookmarkStart"), qn("w:bookmarkEnd")):
+                        # Word требует пустой абзац после вложенной таблицы только внутри ячейки.
+                        if child.tag == qn("w:p") and len(child) == 0:
+                            continue
+                        if child.tag in (qn("w:tbl"), qn("w:p"), qn("w:bookmarkStart"), qn("w:bookmarkEnd")):
                             parent.insert(idx + offset, child)
                             offset += 1
             parent.remove(tbl_el)
@@ -1039,6 +1169,8 @@ def fix_docx(path):
                 space_after_pt=6,
             )
             images_fixed += 1
+        elif TABLE_CAPTION_PREFIX_RE.match(txt):
+            continue
         elif is_caption_p(p_el, style_map) and not has_image(p_el):
             normalize_figure_caption_text(p_el)
             center_paragraph_el(
@@ -1053,15 +1185,25 @@ def fix_docx(path):
     fix_lists(doc)
     tables_fixed, tables_split = fix_tables(doc, style_map)
     fix_formulas(doc)
-    format_chapter_headings(doc)
     format_appendices(doc)
+    format_listings(doc)
     fix_conclusions(doc)
     fix_quotes(doc, style_map)
+    abbreviate_repeated_types(doc)
     fix_hyphenation_and_lang(doc)
 
     fix_toc_position(doc)
     fix_abstract_keywords(doc)
     fix_abbreviation_list(doc)
+    # Quarto также вставляет неразрывные пробелы в перекрёстные ссылки.
+    for node in body.iter(qn("w:t")):
+        if node.text and ("\u00a0" in node.text or "—" in node.text):
+            node.text = node.text.replace("\u00a0", " ").replace("—", "–")
+            if node.text.startswith(" ") or node.text.endswith(" "):
+                node.set(qn("xml:space"), "preserve")
+    format_body_spacing(doc)
+    format_headings(doc)
+    format_caption_sizes(doc, style_map)
     doc.save(path)
     print(
         f"[fix_docx] OK: {path} | "
