@@ -206,6 +206,24 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">ЛИСТИНГ ПРОГРАММНОЙ РЕАЛИЗАЦИИ ПРОТОТИПА</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/chapter3/appendices/appendix_database.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ПРИЛОЖЕНИЕ Б – Структура таблиц базы данных</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/chapter3/appendices/appendix_scripts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ПРИЛОЖЕНИЕ В – Состав модуля поведенческого профилирования</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/chapter3/appendices/appendix_endpoints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ПРИЛОЖЕНИЕ Г – Тестирование конечных точек REST API</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -253,53 +271,67 @@ window.Quarto = {
 </header>
 
 
-<p>В главе оценивается экономическая эффективность разработки и внедрения системы защиты пользователей от вредоносной сетевой активности. Расчет выполняется с позиции предприятия, которое применяет систему для защиты собственных корпоративных мобильных устройств.</p>
+<p>В разделе оценивается экономическая эффективность разработки и внедрения системы защиты пользователей от вредоносной сетевой активности. Расчет выполняется с позиции предприятия, которое применяет систему для защиты собственных корпоративных мобильных устройств.</p>
 <section id="затраты-на-разработку" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="затраты-на-разработку"><span class="header-section-number">4.1</span> Затраты на разработку</h2>
-<p>Основная заработная плата рассчитывается по трудоемкости. Если <span class="math inline">\(O_i\)</span> - должностной оклад сотрудника, руб./мес., а <span class="math inline">\(D_i\)</span> - число отработанных человеко-дней, то при принятой продолжительности рабочего месяца 21 день основная оплата вычисляется по формуле (<a href="#eq-zp-osn" class="quarto-xref"><span>4.1</span></a>).</p>
+<p>Основную заработную плату рассчитывают по формуле (<a href="#eq-zp-osn" class="quarto-xref"><span>4.1</span></a>).</p>
 <p><span id="eq-zp-osn"><span class="math display">\[
-Z_{\text{осн}}=\sum_i \frac{O_i}{21}D_i.
+Z_{\text{осн}}=\sum_i \frac{O_i}{21}D_i,
 \tag{4.1}\]</span></span></p>
-<p>Дневная ставка каждого участника определяется делением месячного оклада на 21 рабочий день. В таблице ниже представлены расчитанные дневные ставки для каждого участника разработки.</p>
+<p>где <span class="math inline">\(Z_{\text{осн}}\)</span> – основная заработная плата участников разработки, руб.; <span class="math inline">\(i\)</span> – номер участника разработки; <span class="math inline">\(O_i\)</span> – месячный оклад участника, руб.; 21 – принятое в расчёте число рабочих дней в месяце; <span class="math inline">\(D_i\)</span> – трудоёмкость работы участника, чел.-дн.</p>
+<p>В <a href="#tbl-rates" class="quarto-xref">таблице&nbsp;<span>4.1</span></a> приведены дневные ставки участников разработки.</p>
+<div id="tbl-rates" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;4.1&nbsp;– Оклады и дневные ставки участников разработки
+</figcaption>
+<div aria-describedby="tbl-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Оклады и дневные ставки участников разработки</caption>
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 28%">
+<col style="width: 35%">
+<col style="width: 35%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Участник</th>
-<th style="text-align: right;">Оклад, руб./мес.</th>
-<th style="text-align: right;">Дневная ставка, руб./чел.-дн.</th>
+<th style="text-align: center;">Оклад, руб./мес.</th>
+<th style="text-align: center;">Дневная ставка, руб./чел.-дн.</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Руководитель проекта</td>
-<td style="text-align: right;">147 000</td>
-<td style="text-align: right;">147 000 / 21 = 7 000</td>
+<td style="text-align: center;">147 000</td>
+<td style="text-align: center;">147 000 / 21 = 7 000</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Ведущий инженер по информационной безопасности</td>
-<td style="text-align: right;">115 500</td>
-<td style="text-align: right;">115 500 / 21 = 5 500</td>
+<td style="text-align: center;">115 500</td>
+<td style="text-align: center;">115 500 / 21 = 5 500</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Инженер-программист</td>
-<td style="text-align: right;">84 000</td>
-<td style="text-align: right;">84 000 / 21 = 4 000</td>
+<td style="text-align: center;">84 000</td>
+<td style="text-align: center;">84 000 / 21 = 4 000</td>
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <section id="оплата-труда-за-разработку" class="level3" data-number="4.1.1">
 <h3 data-number="4.1.1" class="anchored" data-anchor-id="оплата-труда-за-разработку"><span class="header-section-number">4.1.1</span> Оплата труда за разработку</h3>
-<p>Для каждого этапа трудоемкость участника умножается на его дневную ставку. Например, на анализ угроз предусмотрено 2 чел.-дн. руководителя, 3 чел.-дн. ведущего инженера и 6 чел.-дн. программиста. Оплата этого этапа составляет <span class="math inline">\(2\cdot7\,000+3\cdot5\,500+6\cdot4\,000=54\,500\)</span> руб. В таблице ниже представлен расчет оплаты труда по каждому этапу разработки.</p>
+<p>Для каждого этапа трудоемкость участника умножается на его дневную ставку. Например, на анализ угроз предусмотрено 2 чел.-дн. руководителя, 3 чел.-дн. ведущего инженера и 6 чел.-дн. программиста. Оплата этого этапа составляет <span class="math inline">\(2\cdot7\,000+3\cdot5\,500+6\cdot4\,000=54\,500\)</span> руб. В <a href="#tbl-stages" class="quarto-xref">таблице&nbsp;<span>4.2</span></a> представлен расчет оплаты труда по каждому этапу разработки.</p>
+<div id="tbl-stages" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;4.2&nbsp;– Трудоемкость и оплата труда по этапам разработки
+</figcaption>
+<div aria-describedby="tbl-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Трудоемкость и оплата труда по этапам разработки</caption>
 <colgroup>
-<col style="width: 20%">
+<col style="width: 16%">
 <col style="width: 20%">
 <col style="width: 20%">
 <col style="width: 20%">
@@ -308,254 +340,278 @@ Z_{\text{осн}}=\sum_i \frac{O_i}{21}D_i.
 <thead>
 <tr class="header">
 <th style="text-align: left;">Этап работ</th>
-<th style="text-align: right;">Руководитель, чел.-дн.</th>
-<th style="text-align: right;">Ведущий инженер, чел.-дн.</th>
-<th style="text-align: right;">Программист, чел.-дн.</th>
-<th style="text-align: right;">Оплата, руб.</th>
+<th style="text-align: center;">Руководитель, чел.-дн.</th>
+<th style="text-align: center;">Ведущий инженер, чел.-дн.</th>
+<th style="text-align: center;">Программист, чел.-дн.</th>
+<th style="text-align: center;">Оплата, руб.</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Анализ сетевых угроз и методов их выявления</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">54 500</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">54 500</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Проектирование архитектуры и базы данных</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">65 000</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">65 000</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Развертывание сервера и настройка OpenVPN и Zeek</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">56 500</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">56 500</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Реализация модуля поведенческого профилирования</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">74 000</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">74 000</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Разработка клиент-серверного взаимодействия и мобильного приложения</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">22</td>
-<td style="text-align: right;">106 000</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">106 000</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Итого</strong></td>
-<td style="text-align: right;"><strong>6</strong></td>
-<td style="text-align: right;"><strong>12</strong></td>
-<td style="text-align: right;"><strong>62</strong></td>
-<td style="text-align: right;"><strong>356 000</strong></td>
+<td style="text-align: left;">Итого</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">356 000</td>
 </tr>
 </tbody>
 </table>
-<p>Таким образом, на разработку требуется 80 чел.-дн. Сумма оплаты по участникам составляет</p>
-<p><span class="math display">\[
-Z_{\text{разр}}=6\cdot7\,000+12\cdot5\,500+62\cdot4\,000
-=42\,000+66\,000+248\,000=356\,000\ \text{руб.}
-\]</span></p>
+</div>
+</figure>
+</div>
+<p>Таким образом, на разработку требуется 80 чел.-дн. Сумма оплаты по участникам составляет <span class="math inline">\(Z_{\text{разр}}=6\cdot7\,000+12\cdot5\,500+62\cdot4\,000=42\,000+66\,000+248\,000=356\,000\ \text{руб.}\)</span></p>
 </section>
 <section id="оплата-труда-за-подготовку-документации" class="level3" data-number="4.1.2">
 <h3 data-number="4.1.2" class="anchored" data-anchor-id="оплата-труда-за-подготовку-документации"><span class="header-section-number">4.1.2</span> Оплата труда за подготовку документации</h3>
-<p>В смете предусмотрено 12 чел.-дн. на подготовку программы испытаний, руководств администратора и пользователя и отчета о выполненной работе. Из них 2 чел.-дн. предусмотрены для руководителя проекта и 10 чел.-дн. - для инженера-программиста.</p>
-<p><span class="math display">\[
-Z_{\text{док}}=2\cdot7\,000+10\cdot4\,000
-=14\,000+40\,000=54\,000\ \text{руб.}
-\]</span></p>
+<p>В смете предусмотрено 12 чел.-дн. на подготовку программы испытаний, руководств администратора и пользователя и отчета о выполненной работе. Из них 2 чел.-дн. предусмотрены для руководителя проекта и 10 чел.-дн. – для инженера-программиста: <span class="math inline">\(Z_{\text{док}}=2\cdot7\,000+10\cdot4\,000=14\,000+40\,000=54\,000\ \text{руб.}\)</span></p>
 </section>
 <section id="оплата-труда-за-экспериментальные-исследования" class="level3" data-number="4.1.3">
 <h3 data-number="4.1.3" class="anchored" data-anchor-id="оплата-труда-за-экспериментальные-исследования"><span class="header-section-number">4.1.3</span> Оплата труда за экспериментальные исследования</h3>
-<p>На проведение экспериментальных исследований предусмотрено 10 чел.-дн. Из них 2 чел.-дн. приходятся на ведущего инженера по информационной безопасности и 8 чел.-дн. - на инженера-программиста.</p>
-<p><span class="math display">\[
-Z_{\text{иссл}}=2\cdot5\,500+8\cdot4\,000
-=11\,000+32\,000=43\,000\ \text{руб.}
-\]</span></p>
+<p>На проведение экспериментальных исследований предусмотрено 10 чел.-дн. Из них 2 чел.-дн. приходятся на ведущего инженера по информационной безопасности и 8 чел.-дн. – на инженера-программиста: <span class="math inline">\(Z_{\text{иссл}}=2\cdot5\,500+8\cdot4\,000=11\,000+32\,000=43\,000\ \text{руб.}\)</span></p>
 <p>Общая трудоемкость трех видов работ составляет <span class="math inline">\(80+12+10=102\)</span> чел.-дн. Основная заработная плата равна <span class="math inline">\(356\,000+54\,000+43\,000=453\,000\)</span> руб. Дополнительная оплата в размере 15% составляет <span class="math inline">\(453\,000\cdot0{,}15=67\,950\)</span> руб. Фонд оплаты труда равен <span class="math inline">\(453\,000+67\,950=520\,950\)</span> руб. Страховые взносы по принятой в смете ставке 30% от фонда оплаты труда составляют <span class="math inline">\(520\,950\cdot0{.}30=156\,285\)</span> руб.</p>
 </section>
 <section id="прочие-затраты-и-сводная-смета" class="level3" data-number="4.1.4">
 <h3 data-number="4.1.4" class="anchored" data-anchor-id="прочие-затраты-и-сводная-смета"><span class="header-section-number">4.1.4</span> Прочие затраты и сводная смета</h3>
-<p>Электроэнергия рассчитывается по формуле (<a href="#eq-electro" class="quarto-xref"><span>4.2</span></a>): <span id="eq-electro"><span class="math display">\[
-Z_{\text{эл}}=\sum_j P_j T_j C_{\text{эл}}
+<p>Затраты на электроэнергию рассчитывают по формуле (<a href="#eq-electro" class="quarto-xref"><span>4.2</span></a>).</p>
+<p><span id="eq-electro"><span class="math display">\[
+Z_{\text{эл}}=\sum_j P_j T_j C_{\text{эл}},
 \tag{4.2}\]</span></span></p>
-<p>Где <span class="math inline">\(P_j\)</span> - мощность оборудования, кВт, <span class="math inline">\(T_j\)</span> - время его работы, часы, <span class="math inline">\(C_{\text{эл}}\)</span> - тариф, руб./(кВт·ч). Для рабочей станции мощностью 0.45 кВт при 800 часах работы и принтера мощностью 0.35 кВт при 2 часах работы затраты равны <span class="math inline">\((0{.}45\cdot800+0{.}35\cdot2)\cdot7{.}50=2\,705{.}25\)</span> руб.</p>
-<p>Амортизация рабочей станции составляет <span class="math inline">\(95\,000\cdot100/(3\cdot247)=12\,820{.}51\)</span> руб. Здесь 95 000 руб. - первоначальная стоимость станции, три года - срок полезного использования, 247 дней - годовой эффективный фонд времени, 100 дней - время использования в проекте. С учетом амортизации прямые расходы составляют 541 275.76 руб., а прочие расходы при нормативе 20% от прямых - 108 255.15 руб. В таблице ниже представлена смета затрат на разработку.</p>
+<p>где <span class="math inline">\(Z_{\text{эл}}\)</span> – затраты на электроэнергию, руб.; <span class="math inline">\(j\)</span> – номер единицы оборудования; <span class="math inline">\(P_j\)</span> – мощность оборудования, кВт; <span class="math inline">\(T_j\)</span> – время работы оборудования, ч; <span class="math inline">\(C_{\text{эл}}\)</span> – тариф на электроэнергию, руб./(кВт·ч).</p>
+<p>Для рабочей станции мощностью 0.45 кВт при 800 часах работы и принтера мощностью 0.35 кВт при 2 часах работы затраты равны <span class="math inline">\((0{.}45\cdot800+0{.}35\cdot2)\cdot7{.}50=2\,705{.}25\)</span> руб.</p>
+<p>Амортизация рабочей станции составляет <span class="math inline">\(95\,000\cdot100/(3\cdot247)=12\,820{.}51\)</span> руб. Здесь 95 000 руб. – первоначальная стоимость станции, три года – срок полезного использования, 247 дней – годовой эффективный фонд времени, 100 дней – время использования в проекте. С учетом амортизации прямые расходы составляют 541 275.76 руб., а прочие расходы при нормативе 20% от прямых – 108 255.15 руб. В <a href="#tbl-estimate" class="quarto-xref">таблице&nbsp;<span>4.3</span></a> представлена смета затрат на разработку.</p>
+<div id="tbl-estimate" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-estimate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;4.3&nbsp;– Смета затрат на разработку
+</figcaption>
+<div aria-describedby="tbl-estimate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Смета затрат на разработку</caption>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Статья затрат</th>
-<th style="text-align: right;">Сумма, руб.</th>
+<th style="text-align: center;">Сумма, руб.</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Фонд оплаты труда</td>
-<td style="text-align: right;">520 950.00</td>
+<td style="text-align: center;">520 950.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Страховые взносы</td>
-<td style="text-align: right;">156 285.00</td>
+<td style="text-align: center;">156 285.00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Расходные материалы</td>
-<td style="text-align: right;">3 000.00</td>
+<td style="text-align: center;">3 000.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Электроэнергия</td>
-<td style="text-align: right;">2 705.25</td>
+<td style="text-align: center;">2 705.25</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Аренда тестового сервера</td>
-<td style="text-align: right;">1 800.00</td>
+<td style="text-align: center;">1 800.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Амортизация рабочей станции</td>
-<td style="text-align: right;">12 820.51</td>
+<td style="text-align: center;">12 820.51</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Прочие расходы</td>
-<td style="text-align: right;">108 255.15</td>
+<td style="text-align: center;">108 255.15</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Сметная стоимость разработки</strong></td>
-<td style="text-align: right;"><strong>805 815.91</strong></td>
+<td style="text-align: left;">Сметная стоимость разработки</td>
+<td style="text-align: center;">805 815.91</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Выводы по параграфу 4.1</strong></p>
-<p>Разработка системы, подготовка документации и экспериментальные исследования требуют суммарно 102 чел.-дн. Основная заработная плата составляет 453 000 руб., фонд оплаты труда с учетом дополнительной оплаты - 520 950 руб. С учетом страховых взносов, материальных затрат, амортизации и прочих расходов сметная стоимость разработки составляет 805 815.91 руб.</p>
+</div>
+</figure>
+</div>
+<p><strong>Выводы по подразделу 4.1</strong></p>
+<p>Разработка системы, подготовка документации и экспериментальные исследования требуют суммарно 102 чел.-дн. Основная заработная плата составляет 453 000 руб., фонд оплаты труда с учетом дополнительной оплаты – 520 950 руб. С учетом страховых взносов, материальных затрат, амортизации и прочих расходов сметная стоимость разработки составляет 805 815.91 руб.</p>
 </section>
 </section>
 <section id="оценка-опытной-эксплуатации" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="оценка-опытной-эксплуатации"><span class="header-section-number">4.2</span> Оценка опытной эксплуатации</h2>
 <p>Опытная эксплуатация рассчитана на 60 корпоративных мобильных устройств. Денежные расходы в пересчете на год складываются из аренды виртуального сервера (7 200 руб.), оплаты труда инженера на 0.05 ставки с начислениями (89 700 руб.) и резервного копирования (4 800 руб.). Суммарные расходы составляют 101 700 руб. в год. При учете годовой амортизации программного комплекса <span class="math inline">\(805\,815{.}91/5=161\,163{.}18\)</span> руб. полная расчетная себестоимость пилотной эксплуатации составляет 262 863.18 руб. в год.</p>
 <p>Стоимость коммерческих лицензий для аналогичного контура равна <span class="math inline">\(60\cdot500\cdot12=360\,000\)</span> руб. в год. Если система полностью заменяет эти лицензии, расчетная разница денежных расходов составляет <span class="math inline">\(360\,000-101\,700=258\,300\)</span> руб. в год.</p>
-<p><strong>Выводы по параграфу 4.2</strong></p>
-<p>Для пилотного контура из 60 устройств годовые денежные расходы составляют 101 700 руб., а полная расчетная себестоимость с учетом амортизации — 262 863.18 руб. При полном замещении коммерческих лицензий в пилотном контуре расчетная экономия денежных расходов составляет 258 300 руб. в год.</p>
+<p><strong>Выводы по подразделу 4.2</strong></p>
+<p>Для пилотного контура из 60 устройств годовые денежные расходы составляют 101 700 руб., а полная расчетная себестоимость с учетом амортизации – 262 863.18 руб. При полном замещении коммерческих лицензий в пилотном контуре расчетная экономия денежных расходов составляет 258 300 руб. в год.</p>
 </section>
 <section id="первоначальные-и-текущие-расходы-промышленного-внедрения" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="первоначальные-и-текущие-расходы-промышленного-внедрения"><span class="header-section-number">4.3</span> Первоначальные и текущие расходы промышленного внедрения</h2>
-<p>Продуктивный контур рассчитан на 250 корпоративных мобильных устройств. Разовые расходы включают подготовку серверной инфраструктуры, интеграцию и обучение. Оплата интеграции и обучения рассчитывается по трудоемкости и дневным ставкам с учетом коэффициентов дополнительной оплаты и страховых взносов. В таблице ниже представлены единовременные расходы на промышленное внедрение.</p>
+<p>Продуктивный контур рассчитан на 250 корпоративных мобильных устройств. Разовые расходы включают подготовку серверной инфраструктуры, интеграцию и обучение. Оплата интеграции и обучения рассчитывается по трудоемкости и дневным ставкам с учетом коэффициентов дополнительной оплаты и страховых взносов. В <a href="#tbl-deployment" class="quarto-xref">таблице&nbsp;<span>4.4</span></a> представлены единовременные расходы на промышленное внедрение.</p>
+<div id="tbl-deployment" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-deployment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;4.4&nbsp;– Единовременные расходы на промышленное внедрение
+</figcaption>
+<div aria-describedby="tbl-deployment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Единовременные расходы на промышленное внедрение</caption>
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 28%">
+<col style="width: 35%">
+<col style="width: 35%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Разовая статья</th>
-<th style="text-align: left;">Расчет</th>
-<th style="text-align: right;">Сумма, руб.</th>
+<th style="text-align: center;">Расчет</th>
+<th style="text-align: center;">Сумма, руб.</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Подготовка серверного контура</td>
-<td style="text-align: left;">По смете</td>
-<td style="text-align: right;">35 000.00</td>
+<td style="text-align: center;">По смете</td>
+<td style="text-align: center;">35 000.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Интеграционные работы</td>
-<td style="text-align: left;"><span class="math inline">\(10\cdot5\,500\cdot1{.}15\cdot1{.}30\)</span></td>
-<td style="text-align: right;">82 225.00</td>
+<td style="text-align: center;"><span class="math inline">\(10\cdot5\,500\cdot1{.}15\cdot1{.}30\)</span></td>
+<td style="text-align: center;">82 225.00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Обучение и инструктаж</td>
-<td style="text-align: left;"><span class="math inline">\(3\cdot4\,000\cdot1{.}15\cdot1{.}30\)</span></td>
-<td style="text-align: right;">17 940.00</td>
+<td style="text-align: center;"><span class="math inline">\(3\cdot4\,000\cdot1{.}15\cdot1{.}30\)</span></td>
+<td style="text-align: center;">17 940.00</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Итого расходы на внедрение</strong></td>
-<td style="text-align: left;"></td>
-<td style="text-align: right;"><strong>135 165.00</strong></td>
+<td style="text-align: left;">Итого расходы на внедрение</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">135 165.00</td>
 </tr>
 </tbody>
 </table>
-<p>В первоначальные денежные вложения <span class="math inline">\(I_0\)</span> входят денежные расходы на разработку и разовые расходы на внедрение. Сметная амортизация уже имеющейся рабочей станции исключается. Остальные статьи сметы приняты как оценка денежных расходов.</p>
-<p><span class="math display">\[
-I_0=805\,815{.}91-12\,820{.}51+135\,165{.}00
-=928\,160{.}40\ \text{руб.}
-\]</span></p>
-<p>В базовом варианте предприятие ежегодно оплачивает коммерческие лицензии по 500 руб. за устройство в месяц. В проектном варианте предприятие эксплуатирует собственную систему. Переход выполняется по группам устройств в соответствии с прогнозным графиком. В первый год прекращается закупка коммерческих лицензий для 100 устройств, во второй - для 110, в третий - для 130, в четвертый - для 220, в пятый - для всех 250 устройств. Первая очередь включает 60 устройств пилотного контура и 40 дополнительных устройств. Для каждого года указано количество устройств, по которым предприятие экономит стоимость лицензии за полные 12 месяцев. Оплата специалиста по сопровождению новой системы включена в проектные расходы полностью. В таблице ниже представлены значения годовых денежных расходов при полном переходе.</p>
+</div>
+</figure>
+</div>
+<p>В первоначальные денежные вложения <span class="math inline">\(I_0\)</span> входят денежные расходы на разработку и разовые расходы на внедрение. Сметная амортизация уже имеющейся рабочей станции исключается. Остальные статьи сметы приняты как оценка денежных расходов: <span class="math inline">\(I_0=805\,815{.}91-12\,820{.}51+135\,165{.}00=928\,160{.}40\ \text{руб.}\)</span></p>
+<p>В базовом варианте предприятие ежегодно оплачивает коммерческие лицензии по 500 руб. за устройство в месяц. В проектном варианте предприятие эксплуатирует собственную систему. Переход выполняется по группам устройств в соответствии с прогнозным графиком. В первый год прекращается закупка коммерческих лицензий для 100 устройств, во второй – для 110, в третий – для 130, в четвертый – для 220, в пятый – для всех 250 устройств. Первая очередь включает 60 устройств пилотного контура и 40 дополнительных устройств. Для каждого года указано количество устройств, по которым предприятие экономит стоимость лицензии за полные 12 месяцев. Оплата специалиста по сопровождению новой системы включена в проектные расходы полностью. В <a href="#tbl-annual" class="quarto-xref">таблице&nbsp;<span>4.5</span></a> представлены значения годовых денежных расходов при полном переходе.</p>
+<div id="tbl-annual" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-annual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;4.5&nbsp;– Сопоставление годовых денежных расходов при полном переходе
+</figcaption>
+<div aria-describedby="tbl-annual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Сопоставление годовых денежных расходов при полном переходе</caption>
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 28%">
+<col style="width: 35%">
+<col style="width: 35%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Статья расходов</th>
-<th style="text-align: right;">Базовый вариант, руб./год</th>
-<th style="text-align: right;">Проектный вариант при полном переходе, руб./год</th>
+<th style="text-align: center;">Базовый вариант, руб./год</th>
+<th style="text-align: center;">Проектный вариант при полном переходе, руб./год</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Лицензии на 250 устройств</td>
-<td style="text-align: right;">1 500 000.00</td>
-<td style="text-align: right;">0.00</td>
+<td style="text-align: center;">1 500 000.00</td>
+<td style="text-align: center;">0.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Содержание серверного кластера</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">72 000.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">72 000.00</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Сопровождение системы, 0.25 ставки инженера</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">448 500.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">448 500.00</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Резервное копирование</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">14 400.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">14 400.00</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Итого по различающимся статьям</strong></td>
-<td style="text-align: right;"><strong>1 500 000.00</strong></td>
-<td style="text-align: right;"><strong>534 900.00</strong></td>
+<td style="text-align: left;">Итого по различающимся статьям</td>
+<td style="text-align: center;">1 500 000.00</td>
+<td style="text-align: center;">534 900.00</td>
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>Оплата сопровождения равна <span class="math inline">\(100\,000\cdot0{.}25\cdot12\cdot1{.}15\cdot1{.}30=448\,500\)</span> руб. в год. Годовые затраты на резервное копирование равны <span class="math inline">\(1\,200\cdot12=14\,400\)</span> руб.</p>
-<p><strong>Вывод по параграфу 4.3</strong></p>
-<p>Единовременные расходы на промышленное внедрение составляют 135 165 руб., а первоначальные денежные вложения с учетом разработки - 928 160.40 руб. При полном переходе всех 250 устройств годовые денежные расходы на собственную систему составляют 534 900 руб. При базовых расходах на лицензии в размере 1 500 000 руб. в год чистый годовой денежный поток после полного перехода достигает 965 100 руб.</p>
+<p><strong>Вывод по подразделу 4.3</strong></p>
+<p>Единовременные расходы на промышленное внедрение составляют 135 165 руб., а первоначальные денежные вложения с учетом разработки – 928 160.40 руб. При полном переходе всех 250 устройств годовые денежные расходы на собственную систему составляют 534 900 руб. При базовых расходах на лицензии в размере 1 500 000 руб. в год чистый годовой денежный поток после полного перехода достигает 965 100 руб.</p>
 </section>
 <section id="расчет-накопленного-дисконтированного-денежного-потока" class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="расчет-накопленного-дисконтированного-денежного-потока"><span class="header-section-number">4.4</span> Расчет накопленного дисконтированного денежного потока</h2>
 <p>Значение ставки дисконтирования <span class="math inline">\(r=7\%\)</span>. Тариф лицензии и годовые расходы на собственную систему в модели постоянны.</p>
-<p>Чистый денежный поток <span class="math inline">\(CF_t\)</span> равен разности годовых расходов базового и проектного вариантов. Лицензия на одно устройство стоит <span class="math inline">\(500\cdot12=6\,000\)</span> руб. в год. Если <span class="math inline">\(N_t\)</span> - число устройств, выведенных из закупки лицензий к началу года <span class="math inline">\(t\)</span>, то денежный поток рассчитывается по формуле (<a href="#eq-pure-money" class="quarto-xref"><span>4.3</span></a>):</p>
+<p>Чистый денежный поток (Cash Flow, CF) равен разности годовых расходов базового и проектного вариантов. Годовая стоимость лицензии на одно устройство составляет <span class="math inline">\(500\cdot12=6\,000\)</span> руб. Чистый денежный поток рассчитывают по формуле (<a href="#eq-pure-money" class="quarto-xref"><span>4.3</span></a>).</p>
 <p><span id="eq-pure-money"><span class="math display">\[
-CF_t=6\,000N_t-534\,900,\quad t=1,\ldots,5.
+CF_t=6\,000N_t-534\,900,\quad t=1,\ldots,5,
 \tag{4.3}\]</span></span></p>
+<p>где <span class="math inline">\(CF_t\)</span> – чистый денежный поток за год <span class="math inline">\(t\)</span>, руб.; <span class="math inline">\(t\)</span> – номер года эксплуатации системы в пределах пятилетнего расчётного периода; <span class="math inline">\(6\,000\)</span> – годовая стоимость лицензии на одно устройство, руб.; <span class="math inline">\(N_t\)</span> – число устройств, для которых с начала года <span class="math inline">\(t\)</span> не закупают лицензии; <span class="math inline">\(534\,900\)</span> – годовые расходы на эксплуатацию собственной системы, руб.</p>
 <p>Например, в первом году <span class="math inline">\(CF_1=100\cdot6\,000-534\,900=65\,100\)</span> руб. В четвертом году <span class="math inline">\(CF_4=220\cdot6\,000-534\,900=785\,100\)</span> руб. В пятом году при полном переходе чистый поток составляет 965 100 руб.</p>
-<p>Коэффициент дисконтирования <span class="math inline">\(k_t\)</span> показывает, какая сумма в нулевом году эквивалентна одному рублю в году <span class="math inline">\(t\)</span>. Дисконтированный денежный поток <span class="math inline">\(DCF_t\)</span> равен произведению <span class="math inline">\(CF_t\)</span> и <span class="math inline">\(k_t\)</span>. Накопленный дисконтированный поток <span class="math inline">\(S_t\)</span> включает все приведенные потоки от нулевого года до конца года <span class="math inline">\(t\)</span>. Соответственно применяются формулы (<a href="#eq-kt" class="quarto-xref"><span>4.4</span></a>, <a href="#eq-dcf" class="quarto-xref"><span>4.5</span></a>, <a href="#eq-st" class="quarto-xref"><span>4.6</span></a>):</p>
+<p>Чтобы привести денежные потоки к началу проекта, для каждого года рассчитывают коэффициент дисконтирования по формуле (<a href="#eq-kt" class="quarto-xref"><span>4.4</span></a>).</p>
 <p><span id="eq-kt"><span class="math display">\[
-k_t=\frac{1}{(1+r)^t},\qquad
+k_t=\frac{1}{(1+r)^t},
 \tag{4.4}\]</span></span></p>
+<p>где <span class="math inline">\(k_t\)</span> – коэффициент дисконтирования для года <span class="math inline">\(t\)</span>; <span class="math inline">\(t\)</span> – число лет с начала проекта; <span class="math inline">\(r\)</span> – годовая ставка дисконтирования, равная 0,07.</p>
+<p>Дисконтированный денежный поток (Discounted Cash Flow, DCF) рассчитывают по формуле, представленной ниже (<a href="#eq-dcf" class="quarto-xref"><span>4.5</span></a>).</p>
 <p><span id="eq-dcf"><span class="math display">\[
-DCF_t=CF_t\cdot k_t,\qquad
+DCF_t=CF_t\cdot k_t,
 \tag{4.5}\]</span></span></p>
+<p>где <span class="math inline">\(DCF_t\)</span> – дисконтированный денежный поток за год <span class="math inline">\(t\)</span>, руб.; <span class="math inline">\(t\)</span> – номер года расчётного периода; <span class="math inline">\(CF_t\)</span> – чистый денежный поток за год <span class="math inline">\(t\)</span>, руб.; <span class="math inline">\(k_t\)</span> – коэффициент дисконтирования для года <span class="math inline">\(t\)</span>.</p>
+<p>Накопленный дисконтированный денежный поток определяют по следующей формуле (<a href="#eq-st" class="quarto-xref"><span>4.6</span></a>).</p>
 <p><span id="eq-st"><span class="math display">\[
-S_t=\sum_{j=0}^{t}DCF_j.
+S_t=\sum_{j=0}^{t}DCF_j,
 \tag{4.6}\]</span></span></p>
-<p>В таблице ниже представлены расчет накопленного дисконтированного денежного потока.</p>
+<p>где <span class="math inline">\(S_t\)</span> – накопленный дисконтированный денежный поток к концу года <span class="math inline">\(t\)</span>, руб.; <span class="math inline">\(t\)</span> – последний год, включённый в расчёт; <span class="math inline">\(j\)</span> – номер года, начиная с нулевого года, в котором осуществлены первоначальные вложения; <span class="math inline">\(DCF_j\)</span> – дисконтированный денежный поток за год <span class="math inline">\(j\)</span>, руб.</p>
+<p>В <a href="#tbl-cashflow" class="quarto-xref">таблице&nbsp;<span>4.6</span></a> представлен расчет накопленного дисконтированного денежного потока.</p>
+<div id="tbl-cashflow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cashflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;4.6&nbsp;– Расчет накопленного дисконтированного денежного потока
+</figcaption>
+<div aria-describedby="tbl-cashflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<caption>Расчет накопленного дисконтированного денежного потока</caption>
 <colgroup>
 <col style="width: 20%">
 <col style="width: 20%">
@@ -565,58 +621,61 @@ S_t=\sum_{j=0}^{t}DCF_j.
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;">Год</th>
-<th style="text-align: right;">Чистый поток, руб.</th>
-<th style="text-align: right;"><span class="math inline">\(k_t\)</span></th>
-<th style="text-align: right;">Дисконтированный поток, руб.</th>
-<th style="text-align: right;">Накопленный поток, руб.</th>
+<th style="text-align: center;">Год</th>
+<th style="text-align: center;">Чистый поток, руб.</th>
+<th style="text-align: center;"><span class="math inline">\(k_t\)</span></th>
+<th style="text-align: center;">Дисконтированный поток, руб.</th>
+<th style="text-align: center;">Накопленный поток, руб.</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">-928 160.40</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">-928 160.40</td>
-<td style="text-align: right;">-928 160.40</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−928 160.40</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">−928 160.40</td>
+<td style="text-align: center;">−928 160.40</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">65 100.00</td>
-<td style="text-align: right;">0.934579</td>
-<td style="text-align: right;">60 841.12</td>
-<td style="text-align: right;">-867 319.28</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">65 100.00</td>
+<td style="text-align: center;">0.934579</td>
+<td style="text-align: center;">60 841.12</td>
+<td style="text-align: center;">−867 319.28</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">125 100.00</td>
-<td style="text-align: right;">0.873439</td>
-<td style="text-align: right;">109 267.18</td>
-<td style="text-align: right;">-758 052.09</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">125 100.00</td>
+<td style="text-align: center;">0.873439</td>
+<td style="text-align: center;">109 267.18</td>
+<td style="text-align: center;">−758 052.09</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">245 100.00</td>
-<td style="text-align: right;">0.816298</td>
-<td style="text-align: right;">200 074.61</td>
-<td style="text-align: right;">-557 977.48</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">245 100.00</td>
+<td style="text-align: center;">0.816298</td>
+<td style="text-align: center;">200 074.61</td>
+<td style="text-align: center;">−557 977.48</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">785 100.00</td>
-<td style="text-align: right;">0.762895</td>
-<td style="text-align: right;">598 949.03</td>
-<td style="text-align: right;">40 971.55</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">785 100.00</td>
+<td style="text-align: center;">0.762895</td>
+<td style="text-align: center;">598 949.03</td>
+<td style="text-align: center;">40 971.55</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">5</td>
-<td style="text-align: right;">965 100.00</td>
-<td style="text-align: right;">0.712986</td>
-<td style="text-align: right;">688 102.96</td>
-<td style="text-align: right;">729 074.51</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">965 100.00</td>
+<td style="text-align: center;">0.712986</td>
+<td style="text-align: center;">688 102.96</td>
+<td style="text-align: center;">729 074.51</td>
 </tr>
 </tbody>
 </table>
+</div>
+</figure>
+</div>
 <p>Вложения окупаются после третьего года. Итоговый график показывает переход накопленного потока в положительную область между третьим и четвертым годом и величину приведенного результата к концу пятого года (<a href="#fig-dcf-cumulative" class="quarto-xref">рисунок&nbsp;<span>4.1</span></a>).</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -632,10 +691,10 @@ S_t=\sum_{j=0}^{t}DCF_j.
 </div>
 </div>
 </div>
-<p><strong>Выводы по параграфу 4.4</strong></p>
+<p><strong>Выводы по подразделу 4.4</strong></p>
 <p>При ставке дисконтирования 7% накопленный денежный поток возрастает ежегодно. На конец третьего года он составляет -557 977.48 руб., а на конец четвертого года впервые становится положительным и достигает 40 971.55 руб. Дисконтированный срок окупаемости, оцененный линейной интерполяцией между этими точками, составляет примерно 4 года. Чистый дисконтированный доход за пять лет равен 729 074.51 руб.</p>
-<p><strong>Выводы по четвертой главе</strong></p>
-<p>Проведенная оценка показывает экономическую целесообразность внедрения системы при принятых условиях. Основной источник экономии — поэтапный отказ от коммерческих лицензий по мере перевода устройств на собственную систему. В расчетном сценарии экономия покрывает текущие расходы на систему с первого года эксплуатации, а первоначальные вложения возмещаются на четвертом году с учетом дисконтирования.</p>
+<p><strong>Выводы по разделу 4</strong></p>
+<p>Проведенная оценка показывает экономическую целесообразность внедрения системы при принятых условиях. Основной источник экономии – поэтапный отказ от коммерческих лицензий по мере перевода устройств на собственную систему. В расчетном сценарии экономия покрывает текущие расходы на систему с первого года эксплуатации, а первоначальные вложения возмещаются на четвертом году с учетом дисконтирования.</p>
 
 
 </section>
